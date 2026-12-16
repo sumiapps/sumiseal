@@ -1,0 +1,12 @@
+{
+  "_comment": "minisign 2.0 SLH-DSA signing configuration for the offline decryptor. prodPublicKey is the production SLH-DSA PUBLIC key (key id 449356555BFAB179). The signing private key is not stored on the website or any server. Production builds never sign: they take the published sumi-decryptor-v1.html.minisig2 via --minisig2 <path> (or SUMISEAL_MINISIG2) and verify it with minisign 2.0 against the configured public key and the exact built file. Preview builds sign with a separate TEST key given by SUMISEAL_MINISIGN_SECRET. Both keys must be minisign 2.0 SLH-DSA keys (U0...); Ed25519 (RW...) keys and .minisig files are rejected. A production build fails while keyKind is test (prod guard).",
+  "keyKind": "prod",
+  "algorithm": "minisign2-slh-dsa",
+  "minisignMinVersion": "2.0.0",
+  "signatureFile": "sumi-decryptor-v1.html.minisig2",
+  "publicKeyFile": "minisign.pub",
+  "testPublicKey": "U0whQdZJvTh0HSTAVKgGhfLDLwGcGO80dCkM36hdbnZgawQ+1sX0RRTb",
+  "testKeyId": "1D7438BD49D64121",
+  "prodPublicKey": "U0x5sfpbVVaTRL24QevQYiupGIbA54Zo/V7kbC40eUSdE+zJJu3Sg30W",
+  "prodKeyId": "449356555BFAB179"
+}

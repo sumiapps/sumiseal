@@ -1,0 +1,201 @@
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self'; img-src 'self' data: blob:; style-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: require-corp
+  X-DNS-Prefetch-Control: off
+
+# Offline decryptor: byte-exact download (SHA-256 and minisign signature must match), so no-transform on BOTH the .html path (308) and the clean URL that actually serves the 200.
+/sumi-decryptor-v1.html
+  Content-Disposition: attachment; filename="sumi-decryptor-v1.html"
+  Cache-Control: public, max-age=0, s-maxage=0, must-revalidate, no-transform
+
+/sumi-decryptor-v1
+  Content-Disposition: attachment; filename="sumi-decryptor-v1.html"
+  Cache-Control: public, max-age=0, s-maxage=0, must-revalidate, no-transform
+
+# Verification files (minisign 2.0 SLH-DSA): plain text, downloaded with their exact file names, byte-exact.
+/sumi-decryptor-v1.html.minisig2
+  Content-Type: text/plain; charset=utf-8
+  Content-Disposition: attachment; filename="sumi-decryptor-v1.html.minisig2"
+  Cache-Control: public, max-age=0, s-maxage=0, must-revalidate, no-transform
+
+/minisign.pub
+  Content-Type: text/plain; charset=utf-8
+  Content-Disposition: attachment; filename="minisign.pub"
+  Cache-Control: public, max-age=0, s-maxage=0, must-revalidate, no-transform
+
+/sumi-decryptor-v1.html.sha256
+  Content-Type: text/plain; charset=utf-8
+  Content-Disposition: attachment; filename="sumi-decryptor-v1.html.sha256"
+  Cache-Control: public, max-age=0, s-maxage=0, must-revalidate, no-transform
+
+# HTML responses: keep the Pages default Cache-Control and add no-transform, so Cloudflare does not rewrite the HTML (Web Analytics beacon injection).
+/
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/decrypt/
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/decrypt/index.html
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/privacy
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/privacy/
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/privacy/index.html
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/privacy.html
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/changelog/
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/changelog/index.html
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/404.html
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/zh-tw/
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/zh-tw/index.html
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/zh-tw/decrypt/
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/zh-tw/decrypt/index.html
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/zh-tw/privacy
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/zh-tw/privacy/
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/zh-tw/privacy/index.html
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/zh-tw/privacy.html
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/zh-tw/changelog/
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/zh-tw/changelog/index.html
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/zh-tw/404.html
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/zh-cn/
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/zh-cn/index.html
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/zh-cn/decrypt/
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/zh-cn/decrypt/index.html
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/zh-cn/privacy
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/zh-cn/privacy/
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/zh-cn/privacy/index.html
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/zh-cn/privacy.html
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/zh-cn/changelog/
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/zh-cn/changelog/index.html
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/zh-cn/404.html
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/ja/
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/ja/index.html
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/ja/decrypt/
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/ja/decrypt/index.html
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/ja/privacy
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/ja/privacy/
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/ja/privacy/index.html
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/ja/privacy.html
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/ja/changelog/
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/ja/changelog/index.html
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/ja/404.html
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/ko/
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/ko/index.html
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/ko/decrypt/
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/ko/decrypt/index.html
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/ko/privacy
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/ko/privacy/
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/ko/privacy/index.html
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/ko/privacy.html
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/ko/changelog/
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/ko/changelog/index.html
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/ko/404.html
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/404
+  Cache-Control: public, max-age=0, must-revalidate, no-transform

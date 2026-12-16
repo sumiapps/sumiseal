@@ -1,0 +1,103 @@
+{
+ "_note": "zh_tw home = final copy v1.0 (2026-12-14), use exactly. Other locales localized by meaning. od = og:description/twitter:description; if absent, d is used.",
+ "zh_tw": {
+  "home": {
+   "t": "檔案加密與解密，全程在本機",
+   "d": "以密碼或後量子公鑰將多個檔案或資料夾加密成 .senc。加密與解密全程在本機瀏覽器完成，不上傳檔案。無須安裝或註冊，並提供離線解密器。",
+   "od": "分享或備份前，先將檔案加密。支援密碼與後量子公鑰，加密與解密全程在本機完成。"
+  },
+  "decrypt": {
+   "t": "在本機解密 .senc 檔案",
+   "d": "用密碼、私鑰或事先建立的救援金鑰檔，在瀏覽器中開啟 .senc 加密檔。驗證與解密全程在本機完成，提供離線解密器。"
+  },
+  "privacy": {
+   "t": "隱私權與安全說明",
+   "d": "SumiSeal 在本機處理檔案與金鑰，網站沒有分析或追蹤程式。了解使用限制與密碼學函式庫的審計狀態。"
+  },
+  "404": {
+   "t": "找不到這個頁面",
+   "d": "找不到這個頁面。你可以回到 SumiSeal 首頁，在本機加密或解密檔案。"
+  },
+  "ogAlt": "SumiSeal：在本機加密封存檔案"
+ },
+ "en": {
+  "home": {
+   "t": "Encrypt and decrypt files, entirely on your device",
+   "d": "Encrypt multiple files or folders into a .senc file with a password or a post-quantum public key. Encryption and decryption happen entirely in your browser on your device, and files are not uploaded. Nothing to install, no sign-up needed, and an offline decryptor is available.",
+   "od": "Encrypt your files before sharing or backing them up. Use a password or a post-quantum public key; encryption and decryption happen entirely on your device."
+  },
+  "decrypt": {
+   "t": "Decrypt .senc files on your device",
+   "d": "Open a .senc file in your browser with its password, private key or a recovery key file created in advance. Verification and decryption happen entirely on your device, and an offline decryptor is available."
+  },
+  "privacy": {
+   "t": "Privacy and security notes",
+   "d": "SumiSeal processes files and keys on your device, and the site has no analytics or tracking. Learn about usage limitations and the audit status of the cryptography libraries."
+  },
+  "404": {
+   "t": "Page not found",
+   "d": "This page could not be found. You can return to the SumiSeal home page to encrypt or decrypt files on your device."
+  },
+  "ogAlt": "SumiSeal: encrypt and seal files on your device"
+ },
+ "ja": {
+  "home": {
+   "t": "端末内でファイルを暗号化・復号できます",
+   "d": "パスワードまたは耐量子公開鍵で、複数のファイルやフォルダを .senc にパッケージ化して暗号化できます。暗号化・復号のすべての処理は端末のブラウザーで行われ、ファイルをアップロードしません。インストールや登録は不要で、オフライン復号ツールも提供しています。",
+   "od": "共有やバックアップの前に、ファイルを暗号化します。パスワードと耐量子公開鍵に対応し、暗号化から復号までを端末内で行えます。"
+  },
+  "decrypt": {
+   "t": "端末内で .senc ファイルを復号",
+   "d": "パスワード、秘密鍵、またはあらかじめ作成した復旧鍵ファイルを使って、ブラウザーで .senc ファイルを開くことができます。復号は端末上で行われます。オフライン復号ツールも提供しています。"
+  },
+  "privacy": {
+   "t": "プライバシーとセキュリティについて",
+   "d": "SumiSeal はファイルと鍵を端末内で処理し、ウェブサイト上に分析やトラッキングを設置していません。使用上の制限や、使用している暗号ライブラリの監査状況についてはこちらをご覧ください。"
+  },
+  "404": {
+   "t": "ページが見つかりません",
+   "d": "このページは見つかりませんでした。SumiSeal のホームに戻り、端末内でファイルを暗号化・復号できます。"
+  },
+  "ogAlt": "SumiSeal：端末内でファイルを暗号化"
+ },
+ "zh_cn": {
+  "home": {
+   "t": "文件加密与解密，全程在本地",
+   "d": "使用密码或后量子公钥，将多个文件或文件夹加密成 .senc。加密与解密全程在本地浏览器中完成，不上传文件。无需安装或注册，并提供离线解密器。",
+   "od": "分享或备份前，先将文件加密。支持密码与后量子公钥，加密与解密全程在本地完成。"
+  },
+  "decrypt": {
+   "t": "在本地解密 .senc 文件",
+   "d": "使用密码、私钥或事先创建的恢复密钥文件，在浏览器中打开 .senc 加密文件。验证与解密全程在本地完成，并提供离线解密工具。"
+  },
+  "privacy": {
+   "t": "隐私与安全说明",
+   "d": "SumiSeal 在本地处理文件与密钥，网站没有分析或跟踪程序。了解使用限制与密码学库的审计状态。"
+  },
+  "404": {
+   "t": "找不到页面",
+   "d": "找不到这个页面。你可以返回 SumiSeal 首页，在本地加密或解密文件。"
+  },
+  "ogAlt": "SumiSeal：在本地加密封存文件"
+ },
+ "ko": {
+  "home": {
+   "t": "파일 암호화와 복호화, 모든 과정은 내 기기에서",
+   "d": "비밀번호나 양자 내성 공개 키로 여러 파일이나 폴더를 .senc로 암호화합니다. 암호화와 복호화는 모두 내 기기의 브라우저에서 이루어지며 파일을 업로드하지 않습니다. 설치나 가입이 필요 없고, 오프라인 복호화 도구를 제공합니다.",
+   "od": "공유하거나 백업하기 전에 파일을 먼저 암호화하세요. 비밀번호와 양자 내성 공개 키를 지원하며, 암호화와 복호화의 모든 과정이 내 기기에서 이루어집니다."
+  },
+  "decrypt": {
+   "t": "기기에서 .senc 파일 복호화",
+   "d": "비밀번호, 개인 키 또는 미리 만들어 둔 복구 키 파일로 브라우저에서 .senc 암호화 파일을 엽니다. 검증과 복호화의 모든 과정이 내 기기에서 이루어지며, 오프라인 복호화 도구도 제공합니다."
+  },
+  "privacy": {
+   "t": "개인정보 보호 및 보안 안내",
+   "d": "SumiSeal은 파일과 키를 기기에서 처리하며, 사이트에는 분석이나 추적 프로그램이 없습니다. 사용상 제한과 암호 라이브러리의 감사 현황을 안내합니다."
+  },
+  "404": {
+   "t": "페이지를 찾을 수 없습니다",
+   "d": "페이지를 찾을 수 없습니다. SumiSeal 홈으로 돌아가 기기에서 파일을 암호화하거나 복호화할 수 있습니다."
+  },
+  "ogAlt": "SumiSeal: 기기에서 파일을 암호화해 보관"
+ }
+}

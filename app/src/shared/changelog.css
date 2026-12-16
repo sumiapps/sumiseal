@@ -1,0 +1,17 @@
+/* Public changelog page (all five Sumi sites). Loaded only on /changelog/ pages. */
+main.changelog-page{max-width:780px;margin-inline:auto;margin-block:var(--s12)}
+main.changelog-page h1{margin:12px 0 8px;font-size:var(--hero);line-height:1.2}
+main.changelog-page .cl-lead{margin:0 0 28px;color:var(--sub);font-size:var(--lead);line-height:1.7}
+main.changelog-page .cl-release,main.changelog-page .cl-upcoming{margin-top:20px;padding:22px 24px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel)}
+main.changelog-page .cl-release.cl-current{border-color:var(--edge);background:var(--raised)}
+main.changelog-page .cl-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 12px}
+main.changelog-page h2{margin:0;padding:0;border:0;font:600 22px/1.3 var(--mono);color:var(--ink)}
+main.changelog-page .cl-upcoming h2{margin:0 0 12px;font:600 18px/1.3 system-ui,sans-serif}
+main.changelog-page .cl-tag{display:inline-flex;align-items:center;min-height:24px;padding:0 10px;border:1px solid var(--line);border-radius:999px;color:var(--sub);font-size:12px;font-weight:500}
+main.changelog-page .cl-current .cl-tag{border-color:var(--accent);color:var(--accent)}
+main.changelog-page ul{margin:0;padding-left:1.2em}
+main.changelog-page li{margin:6px 0;line-height:1.75;color:var(--silver)}
+main.changelog-page .cl-note{margin:14px 0 0;color:var(--sub);font-size:13px;line-height:1.6}
+main.changelog-page .cl-lang{display:none}
+html[lang^="zh-Hant"] main.changelog-page .cl-lang[data-l="zh-tw"],html[lang^="zh-Hans"] main.changelog-page .cl-lang[data-l="zh-cn"],html[lang^="ja"] main.changelog-page .cl-lang[data-l="ja"],html[lang^="ko"] main.changelog-page .cl-lang[data-l="ko"],html:not([lang^="zh"]):not([lang^="ja"]):not([lang^="ko"]) main.changelog-page .cl-lang[data-l="en"]{display:block}
+@media (max-width:640px){main.changelog-page{width:94vw;margin-block:36px}main.changelog-page .cl-release,main.changelog-page .cl-upcoming{padding:18px 16px}main.changelog-page h2{font-size:19px}}

@@ -1,0 +1,992 @@
+{
+ "_note": "Five-locale source of /technology/ (zh-TW = final v1.0, 2026-12-15). Read by app/src/technology.js.",
+ "route": "/technology/",
+ "titleFormat": "SumiSeal | <tech.meta.title>",
+ "strings": [
+  {
+   "key": "tech.meta.title",
+   "where": "head・meta・<title>（完整為「SumiSeal | 」加本句）",
+   "text": {
+    "zh-TW": "加密方式與檔案格式說明",
+    "en": "Encryption methods and file format",
+    "ja": "暗号方式とファイル形式の説明",
+    "zh-CN": "加密方式与文件格式说明",
+    "ko": "암호화 방식과 파일 형식 설명"
+   }
+  },
+  {
+   "key": "tech.meta.description",
+   "where": "head・meta・description",
+   "text": {
+    "zh-TW": "SumiSeal 的本機加密：Argon2id 密碼模式、X-Wing 後量子混合公鑰、金鑰檔、.senc 格式、離線解密器簽章、開源函式庫與已知限制。",
+    "en": "Local encryption in SumiSeal: Argon2id password mode, X-Wing post-quantum hybrid public keys, key files, the .senc format, the offline decryptor signature, open-source libraries and known limitations.",
+    "ja": "SumiSealのローカル暗号化。Argon2idパスワードモード、X-Wingポスト量子混在公開鍵、鍵ファイル、.sencフォーマット、オフライン復号ツールの署名、オープンソースライブラリ、および既知の制限。",
+    "zh-CN": "SumiSeal 的本地加密：Argon2id 密码模式、X-Wing 后量子混合公钥、密钥文件、.senc 格式、离线解密器签名、开源库与已知限制。",
+    "ko": "SumiSeal의 기기 내 암호화: Argon2id 비밀번호 모드, X-Wing 포스트 양자 하이브리드 공개 키, 키 파일, .senc 형식, 오프라인 복호화 도구 서명, 오픈 소스 라이브러리와 알려진 제한 사항."
+   }
+  },
+  {
+   "key": "tech.meta.ogDescription",
+   "where": "head・meta・og:description",
+   "text": {
+    "zh-TW": "SumiSeal 加密方式與 .senc 檔案格式說明，涵蓋離線解密器簽章及已知限制。",
+    "en": "How SumiSeal encrypts and how the .senc file format works, including the offline decryptor signature and known limitations.",
+    "ja": "SumiSeal の暗号方式と .senc ファイル形式の説明。オフライン復号ツールの署名と既知の制限を掲載。",
+    "zh-CN": "SumiSeal 加密方式与 .senc 文件格式说明，涵盖离线解密器签名及已知限制。",
+    "ko": "SumiSeal의 암호화 방식과 .senc 파일 형식을 설명합니다. 오프라인 복호화 도구 서명과 알려진 제한 사항도 다룹니다."
+   }
+  },
+  {
+   "key": "tech.nav",
+   "where": "導覽與頁尾連結",
+   "text": {
+    "zh-TW": "技術說明",
+    "en": "Technology",
+    "ja": "技術説明",
+    "zh-CN": "技术说明",
+    "ko": "기술 설명"
+   }
+  },
+  {
+   "key": "tech.h1",
+   "where": "頁首",
+   "text": {
+    "zh-TW": "技術說明",
+    "en": "Technology",
+    "ja": "技術説明",
+    "zh-CN": "技术说明",
+    "ko": "기술 설명"
+   }
+  },
+  {
+   "key": "tech.lead",
+   "where": "頁首",
+   "text": {
+    "zh-TW": "這一頁說明 SumiSeal 的加密方式、.senc 檔案結構與已知限制。文中的數字與演算法名稱，以目前的程式實作與格式規格為準。",
+    "en": "This page explains how SumiSeal encrypts, how .senc files are structured, and its known limitations. The numbers and algorithm names here follow the current implementation and format specification.",
+    "ja": "このページでは、SumiSeal の暗号方式、.senc ファイルの構造、および既知の制限について説明します。文中の数値やアルゴリズム名は、現在の実装と形式仕様をそのまま示しています。",
+    "zh-CN": "本页说明 SumiSeal 的加密方式、.senc 文件结构与已知限制。文中的数字与算法名称，以当前的程序实现与格式规范为准。",
+    "ko": "이 페이지에서는 SumiSeal의 암호화 방식, .senc 파일 구조와 알려진 제한 사항을 설명합니다. 본문의 수치와 알고리즘 이름은 현재 프로그램 구현과 형식 사양을 기준으로 합니다."
+   }
+  },
+  {
+   "key": "tech.local.h2",
+   "where": "區塊 #local・全程在本機處理",
+   "text": {
+    "zh-TW": "全程在本機處理，不上傳檔案",
+    "en": "Everything is processed on your device, with no file uploads",
+    "ja": "端末内で一貫して処理し、ファイルは送信しません",
+    "zh-CN": "全程在本地处理，不上传文件",
+    "ko": "모든 처리는 기기에서, 파일 업로드 없음"
+   }
+  },
+  {
+   "key": "tech.local.p1",
+   "where": "區塊 #local・全程在本機處理",
+   "text": {
+    "zh-TW": "加密與解密都在你的本機瀏覽器中完成。SumiSeal 不會將檔案、密碼或金鑰傳送到任何伺服器。",
+    "en": "Encryption and decryption both happen in the browser on your device. SumiSeal does not send files, passwords or keys to any server.",
+    "ja": "暗号化と復号は、端末上のブラウザー内で完了します。SumiSeal はファイル、パスワード、鍵をサーバーに送信しません。",
+    "zh-CN": "加密与解密都在你的本地浏览器中完成。SumiSeal 不会将文件、密码或密钥发送到任何服务器。",
+    "ko": "암호화와 복호화는 모두 내 기기의 브라우저에서 이루어집니다. SumiSeal은 파일, 비밀번호, 키를 어떤 서버로도 전송하지 않습니다."
+   }
+  },
+  {
+   "key": "tech.local.p2",
+   "where": "區塊 #local・全程在本機處理",
+   "text": {
+    "zh-TW": "網站沒有分析或追蹤程式，只會在瀏覽器中儲存深淺色主題設定，以及上次作業是否中斷的標記。",
+    "en": "The site has no analytics or tracking. It stores only your light or dark theme setting and a flag noting whether the last task was interrupted, in your browser.",
+    "ja": "当サイトにはアクセス解析や追跡プログラムはなく、ブラウザーに保存されるのはテーマ設定（ライト／ダーク）と前回の処理中断の有無に関するフラグのみです。",
+    "zh-CN": "网站没有分析或跟踪程序，只会在浏览器中保存深浅色主题设置，以及上次操作是否中断的标记。",
+    "ko": "사이트에는 분석이나 추적 프로그램이 없으며, 브라우저에는 라이트/다크 테마 설정과 이전 작업이 중단되었는지를 나타내는 표시만 저장합니다."
+   }
+  },
+  {
+   "key": "tech.local.p3",
+   "where": "區塊 #local・全程在本機處理",
+   "text": {
+    "zh-TW": "離線解密器是單一 HTML 檔，可在斷網狀態下開啟與使用。檔案內的內容安全政策（CSP）禁止所有對外連線。",
+    "en": "The offline decryptor is a single HTML file that can be opened and used without a network connection. Its Content Security Policy (CSP) blocks all outgoing connections.",
+    "ja": "オフライン復号ツールは単一の HTML ファイルであり、ネットワーク接続なしでも開いて利用できます。ファイル内の Content Security Policy（CSP）は、外部へのすべての接続を禁止しています。",
+    "zh-CN": "离线解密器是单个 HTML 文件，可在断网状态下打开和使用。文件内的内容安全策略（CSP）禁止所有对外连接。",
+    "ko": "오프라인 복호화 도구는 단일 HTML 파일로, 네트워크에 연결되지 않은 상태에서도 열고 사용할 수 있습니다. 파일에 포함된 콘텐츠 보안 정책(CSP)은 모든 외부 연결을 차단합니다."
+   }
+  },
+  {
+   "key": "tech.local.p4",
+   "where": "區塊 #local・全程在本機處理",
+   "text": {
+    "zh-TW": "網頁版程式碼由 SumiSeal 網站提供，使用時必須信任當下載入的程式。解密時，也可以先取得離線解密器，驗證簽章後再斷網開啟，減少對網站當下所提供程式的依賴。",
+    "en": "The web version’s code is served by the SumiSeal website, so using it means trusting the code loaded at that time. For decryption, you can instead get the offline decryptor, verify its signature, then open it with your network disconnected. This reduces reliance on the code the website serves at that moment.",
+    "ja": "ウェブ版のプログラムコードは SumiSeal のサイトから提供されます。ご利用時は、読み込まれた時点のプログラムを信頼する必要があります。復号の際は、あらかじめオフライン復号ツールを取得し、署名を検証したうえでネットワークを切断して開くことで、その時点のサイトから提供されるプログラムへの依存を低減できます。",
+    "zh-CN": "网页版代码由 SumiSeal 网站提供，使用时必须信任当次加载的程序。解密时，也可以先获取离线解密器，验证签名后再断网打开，减少对网站当次所提供程序的依赖。",
+    "ko": "웹 버전의 코드는 SumiSeal 웹사이트에서 제공되므로, 사용할 때는 그 시점에 불러온 프로그램을 신뢰해야 합니다. 복호화할 때는 오프라인 복호화 도구를 미리 받아 서명을 검증한 뒤 네트워크 연결을 끊고 열어, 웹사이트가 그 시점에 제공하는 프로그램에 대한 의존을 줄일 수도 있습니다."
+   }
+  },
+  {
+   "key": "tech.pw.h2",
+   "where": "區塊 #password・密碼模式",
+   "text": {
+    "zh-TW": "密碼模式：Argon2id 與 AES-256-GCM",
+    "en": "Password mode: Argon2id and AES-256-GCM",
+    "ja": "パスワード方式：Argon2id と AES-256-GCM",
+    "zh-CN": "密码模式：Argon2id 与 AES-256-GCM",
+    "ko": "비밀번호 모드: Argon2id와 AES-256-GCM"
+   }
+  },
+  {
+   "key": "tech.pw.p1",
+   "where": "區塊 #password・密碼模式",
+   "text": {
+    "zh-TW": "你可以自行設定密碼，或讓 SumiSeal 產生 6 詞通行片語。SumiSeal 先用 Argon2id 將密碼轉換成 32 位元組的金鑰，再用這把金鑰保護隨機產生的 32 位元組檔案金鑰。最後，以檔案金鑰透過 AES-256-GCM 加密檔案內容。",
+    "en": "You can set your own password or have SumiSeal generate a 6-word passphrase. SumiSeal first uses Argon2id to turn the password into a 32-byte key, then uses that key to protect a randomly generated 32-byte file key. Finally, the file key is used to encrypt the file contents with AES-256-GCM.",
+    "ja": "パスワードを自分で設定するか、SumiSeal に6語のパスフレーズを生成させることができます。SumiSeal はまず Argon2id を使ってパスワードを32バイトの鍵に変換し、その鍵でランダムに生成された32バイトのファイル鍵を保護します。最後に、ファイル鍵を使ってファイルの内容を AES-256-GCM で暗号化します。",
+    "zh-CN": "你可以自行设置密码，或让 SumiSeal 生成 6 词通行短语。SumiSeal 先用 Argon2id 将密码转换成 32 字节的密钥，再用这把密钥保护随机生成的 32 字节文件密钥。最后，用文件密钥通过 AES-256-GCM 加密文件内容。",
+    "ko": "비밀번호를 직접 정하거나 SumiSeal이 6단어 패스프레이즈를 생성하게 할 수 있습니다. SumiSeal은 먼저 Argon2id로 비밀번호를 32바이트 키로 변환하고, 이 키로 무작위로 생성한 32바이트 파일 키를 보호합니다. 마지막으로 파일 키를 사용해 AES-256-GCM으로 파일 내용을 암호화합니다."
+   }
+  },
+  {
+   "key": "tech.pw.p2",
+   "where": "區塊 #password・密碼模式",
+   "text": {
+    "zh-TW": "Argon2id（RFC 9106，版本 1.3）藉由耗用大量記憶體，提高反覆猜測密碼的成本。SumiSeal 提供兩種參數設定：",
+    "en": "Argon2id (RFC 9106, version 1.3) uses a large amount of memory to raise the cost of repeatedly guessing passwords. SumiSeal offers two parameter settings:",
+    "ja": "Argon2id（RFC 9106、バージョン 1.3）は、大量のメモリーを消費することで、パスワードを繰り返し推測するコストを高めます。SumiSeal では、2種類のパラメーター設定を用意しています。",
+    "zh-CN": "Argon2id（RFC 9106，版本 1.3）通过占用大量内存，提高反复猜测密码的成本。SumiSeal 提供两组参数设置：",
+    "ko": "Argon2id(RFC 9106, 버전 1.3)는 많은 메모리를 사용하게 해서 비밀번호를 반복해 추측하는 비용을 높입니다. SumiSeal은 두 가지 매개변수 설정을 제공합니다."
+   }
+  },
+  {
+   "key": "tech.pw.li1",
+   "where": "區塊 #password・密碼模式",
+   "text": {
+    "zh-TW": "跨裝置（預設）：記憶體 64 MiB、迭代次數 t = 4、平行度 p = 4。手機僅支援這組設定。",
+    "en": "Cross-device (default): memory 64 MiB, iterations t = 4, parallelism p = 4. This is the only setting supported on phones.",
+    "ja": "端末をまたぐ共有（既定）：メモリー 64 MiB、反復回数 t = 4、並列度 p = 4。スマートフォンではこの設定のみ対応しています。",
+    "zh-CN": "跨设备（默认）：内存 64 MiB、迭代次数 t = 4、并行度 p = 4。手机仅支持这组设置。",
+    "ko": "여러 기기 호환(기본값): 메모리 64 MiB, 반복 횟수 t = 4, 병렬도 p = 4. 휴대폰은 이 설정만 지원합니다."
+   }
+  },
+  {
+   "key": "tech.pw.li2",
+   "where": "區塊 #password・密碼模式",
+   "text": {
+    "zh-TW": "僅限電腦：記憶體 256 MiB、迭代次數 t = 3、平行度 p = 4，需由電腦使用者手動選擇。",
+    "en": "Computer only: memory 256 MiB, iterations t = 3, parallelism p = 4. Computer users must select it manually.",
+    "ja": "パソコンのみ：メモリー 256 MiB、反復回数 t = 3、並列度 p = 4。パソコン利用者が手動で選択する必要があります。",
+    "zh-CN": "仅限电脑：内存 256 MiB、迭代次数 t = 3、并行度 p = 4，需由电脑用户手动选择。",
+    "ko": "컴퓨터 전용: 메모리 256 MiB, 반복 횟수 t = 3, 병렬도 p = 4. 컴퓨터 사용자가 직접 선택해야 합니다."
+   }
+  },
+  {
+   "key": "tech.pw.p3",
+   "where": "區塊 #password・密碼模式",
+   "text": {
+    "zh-TW": "每次加密都會產生新的隨機鹽值（16 位元組）。密碼會先正規化為 Unicode NFC 形式，再以 UTF-8 編碼；編碼後的長度需為 1 至 1,024 位元組。",
+    "en": "Each encryption generates a new random 16-byte salt. The password is first normalized to Unicode NFC and then encoded as UTF-8; the encoded length must be 1 to 1,024 bytes.",
+    "ja": "暗号化のたびに、新たなランダムな salt（16バイト）が生成されます。パスワードはまず Unicode NFC 形式へ正規化されたうえで UTF-8 でエンコードされ、エンコード後の長さが 1 から 1,024 バイトである必要があります。",
+    "zh-CN": "每次加密都会生成新的随机盐值（16 字节）。密码会先规范化为 Unicode NFC 形式，再以 UTF-8 编码；编码后的长度需为 1 至 1,024 字节。",
+    "ko": "암호화할 때마다 새로운 무작위 솔트(16바이트)를 생성합니다. 비밀번호는 먼저 Unicode NFC 형식으로 정규화한 뒤 UTF-8로 인코딩하며, 인코딩한 길이는 1~1,024바이트여야 합니다."
+   }
+  },
+  {
+   "key": "tech.pw.p4",
+   "where": "區塊 #password・密碼模式",
+   "text": {
+    "zh-TW": "加密前，SumiSeal 會粗略估算密碼強度；低於 40 bits 時，不會繼續加密，並會提醒改用更長的密碼。6 詞通行片語是從 7,776 個單字的詞表中隨機抽出 6 個單字組成，估計強度約 77.55 bits。這只是強度估算，不是安全保證。",
+    "en": "Before encrypting, SumiSeal makes a rough estimate of password strength. If it is below 40 bits, encryption does not proceed and you are asked to use a longer password. A 6-word passphrase consists of 6 words chosen at random from a list of 7,776 words, with an estimated strength of about 77.55 bits. This is only a strength estimate, not a security guarantee.",
+    "ja": "暗号化の前に、SumiSealはパスワードの強度をおおよそ見積もります。40 bits未満の場合は暗号化を続行せず、より長いパスワードへの変更を促します。6ワードのパスフレーズは、7,776個の単語からなる単語表からランダムに6語を選んで構成します。推定強度は約77.55 bitsです。これは強度の見積もりであり、安全の保証ではありません。",
+    "zh-CN": "加密前，SumiSeal 会粗略估算密码强度；低于 40 bits 时，不会继续加密，并会提醒改用更长的密码。6 词通行短语是从含 7,776 个单词的词表中随机抽取 6 个单词组成，估计强度约 77.55 bits。这只是强度估算，不是安全保证。",
+    "ko": "암호화하기 전에 SumiSeal은 비밀번호 강도를 대략 추정합니다. 40 bits 미만이면 암호화를 진행하지 않고 더 긴 비밀번호를 사용하라고 안내합니다. 6단어 패스프레이즈는 7,776개 단어로 된 단어 목록에서 무작위로 6개 단어를 뽑아 만들며, 추정 강도는 약 77.55 bits입니다. 이는 강도 추정일 뿐 보안을 보장하지 않습니다."
+   }
+  },
+  {
+   "key": "tech.pw.p5",
+   "where": "區塊 #password・密碼模式",
+   "text": {
+    "zh-TW": "檔案內容會切成 64 KiB 的區塊，每個區塊都以 AES-256-GCM 加密，並附上 16 位元組的驗證標籤，用來檢查區塊是否遭到竄改。密碼模式的保護力仍取決於密碼強度；Argon2id 能增加每次猜測的成本，無法彌補弱密碼的風險。",
+    "en": "File contents are split into 64 KiB chunks. Each chunk is encrypted with AES-256-GCM and carries a 16-byte authentication tag used to detect tampering. Protection in password mode still depends on password strength; Argon2id raises the cost of each guess but cannot make up for the risk of a weak password.",
+    "ja": "ファイルのコンテンツは 64 KiB ごとのチャンクに分割され、それぞれが AES-256-GCM で暗号化されます。また、各チャンクには 16 バイトの認証タグが付され、改ざんの有無を確認します。パスワードモードの保護力は依然としてパスワードの強度に依存し、Argon2id は 1 回の推測ごとのコストを増やすものであり、弱いパスワードのリスクを補うものではありません。",
+    "zh-CN": "文件内容会切分成 64 KiB 的区块，每个区块都以 AES-256-GCM 加密，并附带 16 字节的认证标签，用来检查区块是否被篡改。密码模式的保护能力仍取决于密码强度；Argon2id 能增加每次猜测的成本，但无法弥补弱密码的风险。",
+    "ko": "파일 내용은 64 KiB 블록으로 나뉘며, 각 블록은 AES-256-GCM으로 암호화되고 블록이 변조되었는지 확인하는 16바이트 인증 태그가 붙습니다. 비밀번호 모드의 보호 수준은 여전히 비밀번호 강도에 달려 있습니다. Argon2id는 추측 1회당 비용을 높일 수 있지만, 약한 비밀번호의 위험을 메워 주지는 못합니다."
+   }
+  },
+  {
+   "key": "tech.pq.h2",
+   "where": "區塊 #public-key・後量子公鑰模式",
+   "text": {
+    "zh-TW": "後量子公鑰模式：X-Wing 與 HPKE",
+    "en": "Post-quantum public-key mode: X-Wing and HPKE",
+    "ja": "後量子公開鍵モード：X-Wing と HPKE",
+    "zh-CN": "后量子公钥模式：X-Wing 与 HPKE",
+    "ko": "양자 내성 공개 키 모드: X-Wing과 HPKE"
+   }
+  },
+  {
+   "key": "tech.pq.p1",
+   "where": "區塊 #public-key・後量子公鑰模式",
+   "text": {
+    "zh-TW": "收件者先在自己的裝置上產生一組金鑰對。公鑰（以 sumi1pq1 開頭）可以交給寄件者，用於加密；私鑰（以 SUMI-SECRET-KEY-PQ-1 開頭）用於解密，只應留在收件者本機。寄件者使用公鑰加密，雙方不必事先約定密碼。",
+    "en": "The recipient first generates a key pair on their own device. The public key (starting with sumi1pq1) can be given to senders for encryption. The private key (starting with SUMI-SECRET-KEY-PQ-1) is used for decryption and should stay only on the recipient’s device. The sender encrypts with the public key, so the two sides do not need to agree on a password in advance.",
+    "ja": "受信者はまずご自身の端末上で鍵ペアを生成します。公開鍵（先頭はsumi1pq1）は送信者に渡して暗号化に使ってもらい、秘密鍵（先頭はSUMI-SECRET-KEY-PQ-1）は復号用であり、受信者の端末のみに留めておくべきです。送信者は公開鍵を用いて暗号化するため、双方は事前に合意したパスワードを共有する必要がありません。",
+    "zh-CN": "收件人先在自己的设备上生成一组密钥对。公钥（以 sumi1pq1 开头）可以交给发件人，用于加密；私钥（以 SUMI-SECRET-KEY-PQ-1 开头）用于解密，只应留在收件人本地。发件人使用公钥加密，双方无需事先约定密码。",
+    "ko": "받는 사람이 먼저 자신의 기기에서 키 쌍을 생성합니다. 공개 키(sumi1pq1로 시작)는 보낸 사람에게 건네 암호화에 사용하게 할 수 있고, 개인 키(SUMI-SECRET-KEY-PQ-1로 시작)는 복호화에 사용하며 받는 사람의 기기에만 두어야 합니다. 보낸 사람은 공개 키로 암호화하므로 양쪽이 미리 비밀번호를 정할 필요가 없습니다."
+   }
+  },
+  {
+   "key": "tech.pq.p2",
+   "where": "區塊 #public-key・後量子公鑰模式",
+   "text": {
+    "zh-TW": "加密時，SumiSeal 以 HPKE（RFC 9180）的 Base 模式處理檔案金鑰：先用 X-Wing 混合金鑰封裝（ML-KEM-768 ＋ X25519）建立共享祕密，再用 HKDF-SHA256 衍生金鑰，透過 AES-256-GCM 加密隨機產生的 32 位元組檔案金鑰。收件者可用對應的私鑰取回檔案金鑰。依 .senc 格式，一個檔案最多可使用 16 位收件者的公鑰加密。",
+    "en": "When encrypting, SumiSeal handles the file key with HPKE (RFC 9180) in Base mode: X-Wing hybrid key encapsulation (ML-KEM-768 + X25519) establishes a shared secret, HKDF-SHA256 derives a key from it, and AES-256-GCM encrypts the randomly generated 32-byte file key. The recipient can recover the file key with the matching private key. Under the .senc format, one file can be encrypted to the public keys of up to 16 recipients.",
+    "ja": "暗号化時、SumiSealはHPKE（RFC 9180）のBaseモードでファイル鍵を処理します。まずX-Wingのハイブリッド鍵カプセル化（ML-KEM-768 ＋ X25519）で共有秘密を確立し、HKDF-SHA256で鍵を導出したうえで、AES-256-GCMによりランダムに生成された32バイトのファイル鍵を暗号化します。受信者は対応する秘密鍵でファイル鍵を取り戻せます。.sencフォーマットでは、1つのファイルにつき最大16名までの受信者の公開鍵で暗号化できます。",
+    "zh-CN": "加密时，SumiSeal 以 HPKE（RFC 9180）的 Base 模式处理文件密钥：先用 X-Wing 混合密钥封装（ML-KEM-768 ＋ X25519）建立共享秘密，再用 HKDF-SHA256 派生密钥，通过 AES-256-GCM 加密随机生成的 32 字节文件密钥。收件人可用对应的私钥取回文件密钥。按 .senc 格式，一个文件最多可使用 16 位收件人的公钥加密。",
+    "ko": "암호화할 때 SumiSeal은 HPKE(RFC 9180)의 Base 모드로 파일 키를 처리합니다. 먼저 X-Wing 하이브리드 키 캡슐화(ML-KEM-768 + X25519)로 공유 비밀을 만들고, HKDF-SHA256으로 키를 유도한 뒤, AES-256-GCM으로 무작위로 생성한 32바이트 파일 키를 암호화합니다. 받는 사람은 대응하는 개인 키로 파일 키를 되찾을 수 있습니다. .senc 형식에 따라 파일 하나를 최대 16명의 받는 사람의 공개 키로 암호화할 수 있습니다."
+   }
+  },
+  {
+   "key": "tech.pq.h3a",
+   "where": "區塊 #public-key・後量子公鑰模式・為什麼用混合方式",
+   "text": {
+    "zh-TW": "為什麼用混合方式",
+    "en": "Why a hybrid approach",
+    "ja": "ハイブリッド方式を採用する理由",
+    "zh-CN": "为什么采用混合方式",
+    "ko": "하이브리드 방식을 쓰는 이유"
+   }
+  },
+  {
+   "key": "tech.pq.p3",
+   "where": "區塊 #public-key・後量子公鑰模式・為什麼用混合方式",
+   "text": {
+    "zh-TW": "ML-KEM-768 是 NIST 標準化的後量子金鑰封裝機制（FIPS 203），是相對較新的技術。X25519 則是目前廣泛使用、經過長期檢驗的傳統橢圓曲線金鑰交換。X-Wing 將兩者各自產生的共享祕密合併成金鑰；設計目標是，只要其中一種演算法未被攻破，合併後的金鑰就仍受到保護。",
+    "en": "ML-KEM-768 is a post-quantum key encapsulation mechanism standardized by NIST (FIPS 203) and is a relatively new technology. X25519 is a traditional elliptic-curve key exchange that is widely used today and has been tested over a long period. X-Wing combines the shared secrets produced by each into one key; the design goal is that the combined key stays protected as long as either algorithm remains unbroken.",
+    "ja": "ML-KEM-768は、NISTが標準化したポスト量子鍵カプセル化メカニズム（FIPS 203）であり、比較的新しい技術です。X25519は現在広く使われ、長期にわたり検証されてきた従来型楕円曲線鍵共有です。X-Wingはそれぞれの共有秘密を組み合わせて鍵とし、いずれかの暗号が破られていない限り、組み合わせた鍵が保護されることを設計目標としています。",
+    "zh-CN": "ML-KEM-768 是 NIST 标准化的后量子密钥封装机制（FIPS 203），是相对较新的技术。X25519 则是目前广泛使用、经过长期检验的传统椭圆曲线密钥交换。X-Wing 将两者各自产生的共享秘密合并成密钥；设计目标是，只要其中一种算法未被攻破，合并后的密钥就仍受到保护。",
+    "ko": "ML-KEM-768은 NIST가 표준화한 포스트 양자 키 캡슐화 메커니즘(FIPS 203)으로, 비교적 새로운 기술입니다. X25519는 현재 널리 쓰이며 오랫동안 검증되어 온 기존 타원 곡선 키 교환입니다. X-Wing은 두 방식이 각각 만든 공유 비밀을 하나의 키로 결합합니다. 설계 목표는 두 알고리즘 중 하나라도 깨지지 않는 한 결합된 키가 계속 보호되는 것입니다."
+   }
+  },
+  {
+   "key": "tech.pq.fig.mlkem",
+   "where": "區塊 #public-key・示意圖（CSS 圖，標籤為頁面文字）",
+   "text": {
+    "zh-TW": "ML-KEM-768（後量子）",
+    "en": "ML-KEM-768 (post-quantum)",
+    "ja": "ML-KEM-768（ポスト量子）",
+    "zh-CN": "ML-KEM-768（后量子）",
+    "ko": "ML-KEM-768(포스트 양자)"
+   }
+  },
+  {
+   "key": "tech.pq.fig.x25519",
+   "where": "區塊 #public-key・示意圖（CSS 圖，標籤為頁面文字）",
+   "text": {
+    "zh-TW": "X25519（傳統）",
+    "en": "X25519 (traditional)",
+    "ja": "X25519（従来型）",
+    "zh-CN": "X25519（传统）",
+    "ko": "X25519(기존 방식)"
+   }
+  },
+  {
+   "key": "tech.pq.fig.combine",
+   "where": "區塊 #public-key・示意圖（CSS 圖，標籤為頁面文字）",
+   "text": {
+    "zh-TW": "X-Wing 合併為一把金鑰",
+    "en": "X-Wing combines them into one key",
+    "ja": "X-Wing で異なる鍵を統合",
+    "zh-CN": "X-Wing 合并为一把密钥",
+    "ko": "X-Wing이 하나의 키로 결합"
+   }
+  },
+  {
+   "key": "tech.pq.fig.dek",
+   "where": "區塊 #public-key・示意圖（CSS 圖，標籤為頁面文字）",
+   "text": {
+    "zh-TW": "保護檔案金鑰",
+    "en": "Protects the file key",
+    "ja": "ファイル鍵の保護",
+    "zh-CN": "保护文件密钥",
+    "ko": "파일 키 보호"
+   }
+  },
+  {
+   "key": "tech.pq.fig.caption",
+   "where": "區塊 #public-key・示意圖（CSS 圖，標籤為頁面文字）",
+   "text": {
+    "zh-TW": "示意圖：X-Wing 將兩種演算法各自產生的共享祕密合併，再以合併後的金鑰保護檔案金鑰。",
+    "en": "Diagram: X-Wing combines the shared secrets produced by the two algorithms, then uses the combined key to protect the file key.",
+    "ja": "図：X-Wing は2つの暗号がそれぞれ生成した共有秘密を統合し、統合後の鍵でファイル鍵を保護します。",
+    "zh-CN": "示意图：X-Wing 将两种算法各自产生的共享秘密合并，再用合并后的密钥保护文件密钥。",
+    "ko": "개념도: X-Wing은 두 알고리즘이 각각 만든 공유 비밀을 결합하고, 결합된 키로 파일 키를 보호합니다."
+   }
+  },
+  {
+   "key": "tech.pq.h3b",
+   "where": "區塊 #public-key・後量子公鑰模式・先收集、日後解密",
+   "text": {
+    "zh-TW": "「先收集、日後解密」的風險",
+    "en": "The “harvest now, decrypt later” risk",
+    "ja": "「蓄積しておき、後で復号」へのリスク",
+    "zh-CN": "“先收集、日后解密”的风险",
+    "ko": "\"지금 수집하고 나중에 복호화\"하는 위험"
+   }
+  },
+  {
+   "key": "tech.pq.p4",
+   "where": "區塊 #public-key・後量子公鑰模式・先收集、日後解密",
+   "text": {
+    "zh-TW": "攻擊者可能先蒐集在網路上傳送或存放在雲端的加密檔，等到將來出現能破解傳統公鑰演算法的技術（例如大型量子電腦），再回頭嘗試解密。對需要長期保密的檔案，使用後量子公鑰模式有助於降低依賴單一傳統演算法的風險。這是降低風險的做法，SumiSeal 不對未來的安全性做任何保證。",
+    "en": "An attacker may collect encrypted files sent over networks or stored in the cloud, then try to decrypt them later if technology emerges that can break traditional public-key algorithms (for example, large quantum computers). For files that must stay confidential for a long time, post-quantum public-key mode helps reduce the risk of relying on a single traditional algorithm. This is a way to reduce risk; SumiSeal makes no guarantee about future security.",
+    "ja": "攻撃者は、インターネット上を流れる暗号化ファイルやクラウドに保存された暗号化ファイルをあらかじめ収集しておき、将来的に従来型公開鍵暗号を破る技術（例：大型量子コンピューター）が出現したときに、さかのぼって復号を試みることがあります。長期間にわたって秘匿する必要があるファイルでは、後量子公開鍵モードを使うことで、単一の従来型暗号への依存リスクを下げる助けになります。これはリスク低減のひとつの取り組みであり、SumiSealは将来の安全性について一切保証しません。",
+    "zh-CN": "攻击者可能先收集在网络上传输或存放在云端的加密文件，等到将来出现能破解传统公钥算法的技术（例如大型量子计算机），再回头尝试解密。对于需要长期保密的文件，使用后量子公钥模式有助于降低依赖单一传统算法的风险。这是降低风险的做法，SumiSeal 不对未来的安全性做任何保证。",
+    "ko": "공격자는 네트워크로 전송되거나 클라우드에 저장된 암호화 파일을 먼저 수집해 두었다가, 나중에 기존 공개 키 알고리즘을 깰 수 있는 기술(예: 대규모 양자 컴퓨터)이 등장하면 다시 복호화를 시도할 수 있습니다. 오랫동안 기밀을 유지해야 하는 파일이라면, 양자 내성 공개 키 모드를 사용하면 하나의 기존 알고리즘에만 의존하는 위험을 줄이는 데 도움이 됩니다. 이는 위험을 줄이는 방법이며, SumiSeal은 미래의 안전성을 어떤 식으로도 보장하지 않습니다."
+   }
+  },
+  {
+   "key": "tech.pq.p5",
+   "where": "區塊 #public-key・後量子公鑰模式・公鑰指紋",
+   "text": {
+    "zh-TW": "公鑰指紋可用來核對公鑰：先對公鑰計算 SHA-256，再取前 16 位元組，顯示為 8 組各 4 個字元的十六進位字串。請透過另一個管道與收件者核對。.senc 的標頭不會寫入收件者的公鑰指紋。",
+    "en": "The public key fingerprint lets you check a public key: compute the SHA-256 of the public key, take the first 16 bytes, and display them as 8 groups of 4 hexadecimal characters. Check it with the recipient over another channel. The .senc header does not include the recipient’s public key fingerprint.",
+    "ja": "公開鍵の照合には公開鍵フィンガープリントを使用します。公開鍵のSHA-256を求め、その先頭16バイトを、4文字ごとの16進文字列8組として表示します。受信者とは別の経路で照合してください。.sencのヘッダーには受信者の公開鍵フィンガープリントは記録されません。",
+    "zh-CN": "公钥指纹可用来核对公钥：先对公钥计算 SHA-256，再取前 16 字节，显示为 8 组、每组 4 个字符的十六进制字符串。请通过另一渠道与收件人核对。.senc 的头部不会写入收件人的公钥指纹。",
+    "ko": "공개 키 지문으로 공개 키를 확인할 수 있습니다. 공개 키의 SHA-256을 계산한 뒤 앞의 16바이트를 취해, 4자씩 8개 그룹으로 된 16진수 문자열로 표시합니다. 받는 사람과 다른 경로로 대조하세요. .senc의 헤더에는 받는 사람의 공개 키 지문이 기록되지 않습니다."
+   }
+  },
+  {
+   "key": "tech.keys.h2",
+   "where": "區塊 #keys・金鑰檔",
+   "text": {
+    "zh-TW": "金鑰檔：各自的用途與遺失的後果",
+    "en": "Key files: what each one is for and what happens if you lose it",
+    "ja": "鍵ファイル：それぞれの用途と紛失時の影響",
+    "zh-CN": "密钥文件：各自的用途与丢失的后果",
+    "ko": "키 파일: 각각의 용도와 분실 시 결과"
+   }
+  },
+  {
+   "key": "tech.keys.p1",
+   "where": "區塊 #keys・金鑰檔",
+   "text": {
+    "zh-TW": "公鑰模式會用到三種金鑰檔，其中救援金鑰檔為選用。下載時，檔名會加上日期與時間，例如 private-YYYYMMDD-HHMMSS.sumisecret。",
+    "en": "Public-key mode uses three kinds of key files; the recovery key file is optional. When downloaded, file names include the date and time, for example private-YYYYMMDD-HHMMSS.sumisecret.",
+    "ja": "公開鍵モードでは3種類の鍵ファイルを使用しますが、そのうち復旧鍵ファイルは任意です。ダウンロード時のファイル名には日時が付されます。例：private-YYYYMMDD-HHMMSS.sumisecret",
+    "zh-CN": "公钥模式会用到三种密钥文件，其中恢复密钥文件为可选。下载时，文件名会加上日期与时间，例如 private-YYYYMMDD-HHMMSS.sumisecret。",
+    "ko": "공개 키 모드에서는 세 가지 키 파일을 사용하며, 그중 복구 키 파일은 선택 사항입니다. 다운로드할 때 파일 이름에 날짜와 시간이 붙습니다. 예: private-YYYYMMDD-HHMMSS.sumisecret"
+   }
+  },
+  {
+   "key": "tech.keys.li1",
+   "where": "區塊 #keys・金鑰檔",
+   "text": {
+    "zh-TW": "私鑰檔（.sumisecret）：內含 X-Wing 私鑰，文字以 SUMI-SECRET-KEY-PQ-1 開頭，用來解開以對應公鑰加密的檔案。私鑰檔應只留在收件者本機，並與加密檔分開保存。若遺失私鑰，且沒有適用的救援金鑰檔，這些檔案就無法解開；SumiSeal 也無法代為找回金鑰。",
+    "en": "Private key file (.sumisecret): contains the X-Wing private key; its text starts with SUMI-SECRET-KEY-PQ-1. It decrypts files encrypted with the matching public key. Keep the private key file only on the recipient’s device, stored separately from the encrypted files. If the private key is lost and there is no applicable recovery key file, those files cannot be decrypted, and SumiSeal cannot recover the key for you.",
+    "ja": "秘密鍵ファイル（.sumisecret）：X-Wing の秘密鍵を含み、文字列は SUMI-SECRET-KEY-PQ-1 で始まります。対応する公開鍵で暗号化されたファイルを開くために使います。秘密鍵ファイルは受信者の端末のみに留め、暗号化されたファイルとは別に保管してください。秘密鍵を紛失し、かつ有効な復旧鍵ファイルがない場合、それらのファイルは開けません。SumiSeal も鍵を代わりに復元することはできません。",
+    "zh-CN": "私钥文件（.sumisecret）：包含 X-Wing 私钥，文本以 SUMI-SECRET-KEY-PQ-1 开头，用来解开以对应公钥加密的文件。私钥文件应只留在收件人本地，并与加密文件分开保管。如果丢失私钥，且没有适用的恢复密钥文件，这些文件就无法解开；SumiSeal 也无法帮你找回密钥。",
+    "ko": "개인 키 파일(.sumisecret): X-Wing 개인 키가 들어 있으며 텍스트는 SUMI-SECRET-KEY-PQ-1로 시작합니다. 대응하는 공개 키로 암호화된 파일을 여는 데 사용합니다. 개인 키 파일은 받는 사람의 기기에만 두고 암호화 파일과 따로 보관해야 합니다. 개인 키를 잃어버렸는데 사용할 수 있는 복구 키 파일도 없다면 이 파일들은 열 수 없으며, SumiSeal도 키를 대신 찾아 드릴 수 없습니다."
+   }
+  },
+  {
+   "key": "tech.keys.li2",
+   "where": "區塊 #keys・金鑰檔",
+   "text": {
+    "zh-TW": "救援金鑰檔（.sumikey）：選用，加密時勾選「一併建立救援金鑰檔」才會產生。內含 256-bit 的隨機金鑰，文字以 SUMI-KEY-1 開頭。持有對應私鑰或救援金鑰檔任一份，都能獨立解開同一個 .senc，不必同時提供兩者。救援金鑰檔可作為私鑰遺失時的備用方式，因此也必須像私鑰一樣妥善保管，並與加密檔分開存放。",
+    "en": "Recovery key file (.sumikey): optional; created only if you check “Also create a recovery key file” when encrypting. It contains a random 256-bit key, and its text starts with SUMI-KEY-1. Either the matching private key or the recovery key file alone can decrypt the same .senc; you do not need both. The recovery key file can serve as a backup if the private key is lost, so it must be kept as carefully as the private key and stored separately from the encrypted files.",
+    "ja": "復旧鍵ファイル（.sumikey）：任意です。暗号化時に「復旧鍵ファイルを追加」を選択した場合にのみ生成されます。256-bit のランダム鍵を含み、文字列は SUMI-KEY-1 で始まります。対応する秘密鍵ファイルか復旧鍵ファイルのいずれかを持っていれば、同じ .senc を独立して開くことができ、両方を同時に提出する必要はありません。復旧鍵ファイルは秘密鍵紛失時の代替手段として役立つため、秘密鍵と同様に適切に管理し、暗号化ファイルとは別に保管してください。",
+    "zh-CN": "恢复密钥文件（.sumikey）：可选，加密时勾选“同时创建恢复密钥文件”才会生成。包含 256-bit 的随机密钥，文本以 SUMI-KEY-1 开头。持有对应私钥或恢复密钥文件中的任意一份，都能单独解开同一个 .senc，无需同时提供两者。恢复密钥文件可作为私钥丢失时的备用方式，因此也必须像私钥一样妥善保管，并与加密文件分开存放。",
+    "ko": "복구 키 파일(.sumikey): 선택 사항이며, 암호화할 때 \"복구 키 파일도 함께 만들기\"를 선택한 경우에만 생성됩니다. 256-bit 무작위 키가 들어 있으며 텍스트는 SUMI-KEY-1로 시작합니다. 대응하는 개인 키와 복구 키 파일 중 하나만 있으면 같은 .senc를 단독으로 열 수 있으며, 둘을 함께 제공할 필요는 없습니다. 복구 키 파일은 개인 키를 잃어버렸을 때의 예비 수단이 될 수 있으므로, 개인 키처럼 안전하게 보관하고 암호화 파일과 따로 두어야 합니다."
+   }
+  },
+  {
+   "key": "tech.keys.li3",
+   "where": "區塊 #keys・金鑰檔",
+   "text": {
+    "zh-TW": "公鑰檔（.sumipub）：內含公鑰與指紋，可公開分享給寄件者，讓對方用來加密。",
+    "en": "Public key file (.sumipub): contains the public key and its fingerprint. It can be shared openly with senders so they can use it to encrypt.",
+    "ja": "公開鍵ファイル（.sumipub）：公開鍵とフィンガープリントを含み、送信者に公開して暗号化に使ってもらえます。",
+    "zh-CN": "公钥文件（.sumipub）：包含公钥与指纹，可公开分享给发件人，供对方加密使用。",
+    "ko": "공개 키 파일(.sumipub): 공개 키와 지문이 들어 있으며, 보낸 사람에게 공개적으로 공유해 암호화에 사용하게 할 수 있습니다."
+   }
+  },
+  {
+   "key": "tech.keys.p2",
+   "where": "區塊 #keys・金鑰檔",
+   "text": {
+    "zh-TW": "若私鑰與適用的救援金鑰檔都遺失，這些檔案就無法解開。密碼模式不會產生這兩種金鑰檔；密碼遺失後，SumiSeal 同樣無法代為找回。",
+    "en": "If both the private key and the applicable recovery key file are lost, those files cannot be decrypted. Password mode does not create either of these key files; if the password is lost, SumiSeal likewise cannot recover it for you.",
+    "ja": "秘密鍵と有効な復旧鍵ファイルの両方を紛失すると、それらのファイルは開けません。パスワードモードではこの2種類の鍵ファイルは生成されません。パスワードを紛失した場合も、SumiSeal は代わりに復元することはできません。",
+    "zh-CN": "如果私钥与适用的恢复密钥文件都丢失，这些文件就无法解开。密码模式不会生成这两种密钥文件；密码丢失后，SumiSeal 同样无法帮你找回。",
+    "ko": "개인 키와 사용할 수 있는 복구 키 파일을 모두 잃어버리면 이 파일들은 열 수 없습니다. 비밀번호 모드에서는 이 두 가지 키 파일을 만들지 않으며, 비밀번호를 잃어버린 경우에도 SumiSeal이 대신 찾아 드릴 수 없습니다."
+   }
+  },
+  {
+   "key": "tech.fmt.h2",
+   "where": "區塊 #format・.senc 檔案格式",
+   "text": {
+    "zh-TW": ".senc 檔案格式概要",
+    "en": ".senc file format overview",
+    "ja": ".senc ファイルフォーマットの概要",
+    "zh-CN": ".senc 文件格式概要",
+    "ko": ".senc 파일 형식 개요"
+   }
+  },
+  {
+   "key": "tech.fmt.p1",
+   "where": "區塊 #format・.senc 檔案格式",
+   "text": {
+    "zh-TW": ".senc（Sumi Open Container v1）由標頭與內容兩部分組成。格式規格以 CC0 1.0 Universal 授權釋出。",
+    "en": ".senc (Sumi Open Container v1) consists of two parts: a header and the content. The format specification is released under CC0 1.0 Universal.",
+    "ja": ".senc（Sumi Open Container v1）は、ヘッダーとコンテンツの2つの部分から構成されます。フォーマット仕様は CC0 1.0 Universal で公開されています。",
+    "zh-CN": ".senc（Sumi Open Container v1）由头部与内容两部分组成。格式规范以 CC0 1.0 Universal 许可发布。",
+    "ko": ".senc(Sumi Open Container v1)는 헤더와 본문 두 부분으로 구성됩니다. 형식 사양은 CC0 1.0 Universal 라이선스로 공개되어 있습니다."
+   }
+  },
+  {
+   "key": "tech.fmt.li1",
+   "where": "區塊 #format・.senc 檔案格式",
+   "text": {
+    "zh-TW": "標頭：開頭 5 個位元組是識別碼 SUMI 加上版本 0x01；接著是加密套件編號、旗標、32 位元組的隨機鹽值、標頭長度與金鑰槽數量；最後是 32 位元組的 HMAC-SHA-256 驗證碼，用來檢查標頭的完整性。完整標頭不超過 64 KiB。",
+    "en": "Header: the first 5 bytes are the identifier SUMI followed by version 0x01; next come the cipher suite ID, flags, a 32-byte random salt, the header length and the number of key slots; last is a 32-byte HMAC-SHA-256 authentication code used to check the header’s integrity. The full header is at most 64 KiB.",
+    "ja": "ヘッダー：先頭5バイトは識別子 SUMI とバージョン 0x01 です。続いて暗号スイート番号、フラグ、32バイトのランダムなsalt、ヘッダー長、および鍵スロット数が入ります。最後に32バイトのHMAC-SHA-256認証コードがあり、ヘッダーの完全性を検証します。ヘッダー全体は64 KiBを超えません。",
+    "zh-CN": "头部：开头 5 个字节是标识符 SUMI 加上版本号 0x01；接着是加密套件编号、标志、32 字节的随机盐值、头部长度与密钥槽数量；最后是 32 字节的 HMAC-SHA-256 验证码，用来检查头部的完整性。完整头部不超过 64 KiB。",
+    "ko": "헤더: 처음 5바이트는 식별자 SUMI와 버전 0x01입니다. 이어서 암호 스위트 번호, 플래그, 32바이트 무작위 솔트, 헤더 길이, 키 슬롯 개수가 오고, 마지막에 헤더의 무결성을 확인하는 32바이트 HMAC-SHA-256 인증 코드가 있습니다. 전체 헤더는 64 KiB를 넘지 않습니다."
+   }
+  },
+  {
+   "key": "tech.fmt.li2",
+   "where": "區塊 #format・.senc 檔案格式",
+   "text": {
+    "zh-TW": "金鑰槽：每個槽都以指定方式保護同一把檔案金鑰，讓持有對應密碼或金鑰的人取回。共有三種：密碼槽（83 位元組，不能與其他金鑰槽並存）、救援金鑰槽（84 位元組，最多 1 個）、後量子公鑰槽（1,168 位元組，最多 16 個）。",
+    "en": "Key slots: each slot protects the same file key in a specific way, so that whoever holds the matching password or key can recover it. There are three types: password slot (83 bytes, cannot be combined with other key slots), recovery key slot (84 bytes, at most 1) and post-quantum public-key slot (1,168 bytes, at most 16).",
+    "ja": "鍵スロット：各スロットは、指定された方法で同じファイル鍵を保管し、対応するパスワードや鍵を持つ方に取り戻せるようにします。3種類があります。パスワードスロット（83バイト、他の鍵スロットとの共存不可）、復旧鍵スロット（84バイト、最大1個）、ポスト量子公開鍵スロット（1,168バイト、最大16個）。",
+    "zh-CN": "密钥槽：每个槽都以指定方式保护同一把文件密钥，供持有对应密码或密钥的人取回。共有三种：密码槽（83 字节，不能与其他密钥槽并存）、恢复密钥槽（84 字节，最多 1 个）、后量子公钥槽（1,168 字节，最多 16 个）。",
+    "ko": "키 슬롯: 각 슬롯은 정해진 방식으로 같은 파일 키를 보호하며, 대응하는 비밀번호나 키를 가진 사람이 이를 되찾을 수 있게 합니다. 종류는 세 가지입니다. 비밀번호 슬롯(83바이트, 다른 키 슬롯과 함께 쓸 수 없음), 복구 키 슬롯(84바이트, 최대 1개), 양자 내성 공개 키 슬롯(1,168바이트, 최대 16개)."
+   }
+  },
+  {
+   "key": "tech.fmt.li3",
+   "where": "區塊 #format・.senc 檔案格式",
+   "text": {
+    "zh-TW": "內容：切成 64 KiB 的區塊，每個區塊都以 AES-256-GCM 加密，並綁定完整標頭；最後一個區塊帶有結尾旗標。因此，區塊遭到重排、刪除或截斷，或檔案尾端被附加資料時，都會在驗證時被發現。以格式上限來看，單一 .senc 容器最多 262,144 塊，明文上限 16 GiB。",
+    "en": "Content: split into 64 KiB chunks, each encrypted with AES-256-GCM and bound to the full header; the last chunk carries a final flag. As a result, if chunks are reordered, removed or truncated, or data is appended to the end of the file, verification detects it. By the format’s limits, a single .senc container holds at most 262,144 chunks, with a plaintext limit of 16 GiB.",
+    "ja": "コンテンツ：64 KiB のチャンクに分割され、各チャンクは AES-256-GCM で暗号化され、完全なヘッダーが紐づけられます。最後のチャンクには終端フラグが付きます。そのため、チャンクの入れ替え、削除、切り捨て、またはファイル末尾への追記が行われた場合も、検証時に検出されます。フォーマット上の上限として、1つの .senc コンテナに含まれるチャンクは最大262,144個、平文の上限は 16 GiB です。",
+    "zh-CN": "内容：切分成 64 KiB 的区块，每个区块都以 AES-256-GCM 加密，并绑定完整头部；最后一个区块带有结尾标志。因此，区块被重排、删除或截断，或文件末尾被追加数据时，都会在验证时被发现。按格式上限，单个 .senc 容器最多 262,144 个区块，明文上限 16 GiB。",
+    "ko": "본문: 64 KiB 블록으로 나뉘며, 각 블록은 AES-256-GCM으로 암호화되고 전체 헤더에 결합됩니다. 마지막 블록에는 종료 플래그가 있습니다. 따라서 블록의 순서가 바뀌거나, 삭제되거나, 잘리거나, 파일 끝에 데이터가 덧붙여지면 검증 과정에서 발견됩니다. 형식상 상한으로 보면 .senc 컨테이너 하나는 최대 262,144개 블록, 평문 최대 16 GiB입니다."
+   }
+  },
+  {
+   "key": "tech.fmt.li4",
+   "where": "區塊 #format・.senc 檔案格式",
+   "text": {
+    "zh-TW": "檔名保護：所有檔案會先封裝為不壓縮的 PAX-TAR（POSIX.1-2001），再一併加密。因此，原始檔名、資料夾結構、檔案數量與各檔大小都會包含在密文中。封裝時會清除使用者與時間資訊；這不代表原始檔案內嵌的中繼資料也會被移除。單次最多 10,000 個項目。",
+    "en": "File name protection: all files are first packed into an uncompressed PAX-TAR archive (POSIX.1-2001) and then encrypted together. Original file names, folder structure, the number of files and each file’s size are therefore included in the ciphertext. Packing clears user and time information; this does not mean metadata embedded in the original files is also removed. Up to 10,000 entries per run.",
+    "ja": "ファイル名の保護：すべてのファイルは、無圧縮の PAX-TAR（POSIX.1-2001）にパッケージ化したうえで、まとめて暗号化します。これにより、元のファイル名、フォルダー構造、ファイル数、および各ファイルのサイズが暗号文の中に含まれます。パッケージング時に所有者名や時刻情報はクリアされますが、元のファイル内に埋め込まれているメタデータが除去されるわけではありません。1回あたりの上限は 10,000 項目です。",
+    "zh-CN": "文件名保护：所有文件会先封装为不压缩的 PAX-TAR（POSIX.1-2001），再一起加密。因此，原始文件名、文件夹结构、文件数量与各文件大小都包含在密文中。封装时会清除用户与时间信息；这不代表原始文件内嵌的元数据也会被移除。单次最多 10,000 个项目。",
+    "ko": "파일 이름 보호: 모든 파일은 먼저 압축하지 않은 PAX-TAR(POSIX.1-2001)로 묶은 뒤 함께 암호화합니다. 따라서 원래 파일 이름, 폴더 구조, 파일 개수, 각 파일의 크기는 모두 암호문 안에 포함됩니다. 묶을 때 사용자와 시간 정보는 지우지만, 원본 파일에 내장된 메타데이터까지 제거된다는 뜻은 아닙니다. 한 번에 최대 10,000개 항목까지 처리합니다."
+   }
+  },
+  {
+   "key": "tech.fmt.li5",
+   "where": "區塊 #format・.senc 檔案格式",
+   "text": {
+    "zh-TW": "先驗證再輸出：解密時，會先檢查標頭驗證碼與每個區塊；全部通過後，才提供原始檔案。只要任一驗證失敗，就不會輸出原始內容，並會顯示對應的錯誤提示，例如「密碼或金鑰不符，或檔案已損毀」。",
+    "en": "Verify before output: when decrypting, the header authentication code and every chunk are checked first; the original files are made available only after all checks pass. If any check fails, no original content is output, and a matching error message is shown, such as “The password or key does not match, or the file is damaged.”",
+    "ja": "検証を先に行い、出力はその後にします。復号時には、ヘッダーの認証コードと各チャンクを先に検証します。すべての検証に通過してから、元のファイルを提供します。いずれかの検証が失敗した場合は、元の内容を出力せず、「パスワードまたは鍵が一致しないか、ファイルが破損している可能性があります」などの該当するエラーメッセージを表示します。",
+    "zh-CN": "先验证再输出：解密时，会先检查头部验证码与每个区块；全部通过后，才提供原始文件。只要任何一项验证失败，就不会输出原始内容，并会显示相应的错误提示，例如“密码或密钥不匹配，或文件已损坏”。",
+    "ko": "검증 후 출력: 복호화할 때 헤더 인증 코드와 모든 블록을 먼저 확인하고, 모두 통과한 뒤에만 원본 파일을 제공합니다. 검증에 하나라도 실패하면 원본 내용을 출력하지 않으며, \"비밀번호나 키가 맞지 않거나 파일이 손상되었습니다\"와 같은 해당 오류 안내를 표시합니다."
+   }
+  },
+  {
+   "key": "tech.fmt.fig.header",
+   "where": "區塊 #format・示意圖（CSS 圖，標籤為頁面文字）",
+   "text": {
+    "zh-TW": "標頭",
+    "en": "Header",
+    "ja": "ヘッダー",
+    "zh-CN": "头部",
+    "ko": "헤더"
+   }
+  },
+  {
+   "key": "tech.fmt.fig.slots",
+   "where": "區塊 #format・示意圖（CSS 圖，標籤為頁面文字）",
+   "text": {
+    "zh-TW": "金鑰槽",
+    "en": "Key slots",
+    "ja": "鍵スロット",
+    "zh-CN": "密钥槽",
+    "ko": "키 슬롯"
+   }
+  },
+  {
+   "key": "tech.fmt.fig.mac",
+   "where": "區塊 #format・示意圖（CSS 圖，標籤為頁面文字）",
+   "text": {
+    "zh-TW": "驗證碼",
+    "en": "Authentication code",
+    "ja": "認証コード",
+    "zh-CN": "验证码",
+    "ko": "인증 코드"
+   }
+  },
+  {
+   "key": "tech.fmt.fig.chunk",
+   "where": "區塊 #format・示意圖（CSS 圖，標籤為頁面文字）",
+   "text": {
+    "zh-TW": "內容區塊",
+    "en": "Content chunk",
+    "ja": "コンテンツチャンク",
+    "zh-CN": "内容区块",
+    "ko": "본문 블록"
+   }
+  },
+  {
+   "key": "tech.fmt.fig.final",
+   "where": "區塊 #format・示意圖（CSS 圖，標籤為頁面文字）",
+   "text": {
+    "zh-TW": "結尾區塊",
+    "en": "Final chunk",
+    "ja": "終端チャンク",
+    "zh-CN": "结尾区块",
+    "ko": "종료 블록"
+   }
+  },
+  {
+   "key": "tech.fmt.fig.caption",
+   "where": "區塊 #format・示意圖（CSS 圖，標籤為頁面文字）",
+   "text": {
+    "zh-TW": "示意圖：.senc 的結構。標頭包含金鑰槽與驗證碼；內容切成 64 KiB 的區塊依序加密，最後一個區塊帶有結尾旗標。",
+    "en": "Diagram: the structure of a .senc file. The header contains the key slots and the authentication code; the content is split into 64 KiB chunks encrypted in order, and the last chunk carries a final flag.",
+    "ja": "図解：.senc の構造。ヘッダーには鍵スロットと認証コードが含まれます。コンテンツは 64 KiB のチャンクに分割され、順次暗号化されます。最後のチャンクには終端フラグが付きます。",
+    "zh-CN": "示意图：.senc 的结构。头部包含密钥槽与验证码；内容切分成 64 KiB 的区块依次加密，最后一个区块带有结尾标志。",
+    "ko": "개념도: .senc의 구조. 헤더에는 키 슬롯과 인증 코드가 들어 있고, 본문은 64 KiB 블록으로 나뉘어 차례로 암호화되며, 마지막 블록에는 종료 플래그가 있습니다."
+   }
+  },
+  {
+   "key": "tech.fmt.p2",
+   "where": "區塊 #format・.senc 檔案格式",
+   "text": {
+    "zh-TW": "格式規格的容量上限，不等於網站每次可處理的容量。網站的處理上限，請以操作頁面的提示為準。",
+    "en": "The capacity limits in the format specification are not the same as how much the website can process per run. For the website’s processing limits, follow the messages shown on the encrypt and decrypt pages.",
+    "ja": "フォーマット仕様で定められた容量の上限は、本ウェブサイトが1回あたりに処理できる容量と同じではありません。本ウェブサイトの処理上限は、操作ページの表示を確認してください。",
+    "zh-CN": "格式规范的容量上限，不等于网站每次可处理的容量。网站的处理上限，请以操作页面的提示为准。",
+    "ko": "형식 사양의 용량 상한은 웹사이트가 한 번에 처리할 수 있는 용량과 같지 않습니다. 웹사이트의 처리 상한은 작업 화면의 안내를 기준으로 하세요."
+   }
+  },
+  {
+   "key": "tech.off.h2",
+   "where": "區塊 #offline-decryptor・離線解密器",
+   "text": {
+    "zh-TW": "離線解密器與簽章驗證",
+    "en": "Offline decryptor and signature verification",
+    "ja": "オフライン復号ツールと署名検証",
+    "zh-CN": "离线解密器与签名验证",
+    "ko": "오프라인 복호화 도구와 서명 검증"
+   }
+  },
+  {
+   "key": "tech.off.p1",
+   "where": "區塊 #offline-decryptor・離線解密器",
+   "text": {
+    "zh-TW": "離線解密器是單一 HTML 檔（sumi-decryptor-v1.html）。用瀏覽器從本機開啟後，可在斷網狀態下，使用密碼、後量子私鑰或救援金鑰檔解開 .senc。",
+    "en": "The offline decryptor is a single HTML file (sumi-decryptor-v1.html). After you open it from your device in a browser, you can decrypt .senc files with a password, a post-quantum private key or a recovery key file, without a network connection.",
+    "ja": "オフライン復号ツールは、単一のHTMLファイル（sumi-decryptor-v1.html）です。ブラウザーでローカルから開くと、インターネット接続なしの状態でも、パスワード、ポスト量子秘密鍵、または復旧鍵ファイルを使って .senc を復号できます。",
+    "zh-CN": "离线解密器是单个 HTML 文件（sumi-decryptor-v1.html）。用浏览器从本地打开后，可在断网状态下使用密码、后量子私钥或恢复密钥文件解开 .senc。",
+    "ko": "오프라인 복호화 도구는 단일 HTML 파일(sumi-decryptor-v1.html)입니다. 브라우저로 기기에서 열면 네트워크에 연결되지 않은 상태에서도 비밀번호, 양자 내성 개인 키 또는 복구 키 파일로 .senc를 열 수 있습니다."
+   }
+  },
+  {
+   "key": "tech.off.p2",
+   "where": "區塊 #offline-decryptor・離線解密器",
+   "text": {
+    "zh-TW": "離線解密器以 minisign 2.0 的 SLH-DSA（FIPS 205，一種後量子簽章演算法）簽署。簽章檔是 sumi-decryptor-v1.html.minisig2，金鑰 ID 是 449356555BFAB179。使用可信來源取得的公鑰驗證簽章後，可確認檔案由該公鑰對應的私鑰持有者簽署，且簽署後未被修改。簽章私鑰不存放在網站或伺服器上。",
+    "en": "The offline decryptor is signed with SLH-DSA in minisign 2.0 (FIPS 205, a post-quantum signature algorithm). The signature file is sumi-decryptor-v1.html.minisig2, and the key ID is 449356555BFAB179. Verifying the signature with a public key from a trusted source confirms that the file was signed by the holder of the private key matching that public key and has not been modified since it was signed. The signing private key is not stored on the website or a server.",
+    "ja": "オフライン復号ツールは、minisign 2.0 の SLH-DSA（FIPS 205、ポスト量子署名アルゴリズムの一種）で署名されています。署名ファイルは sumi-decryptor-v1.html.minisig2 で、キー ID は 449356555BFAB179 です。信頼できるソースから取得した公開鍵で署名を検証すると、その公開鍵に対応する秘密鍵の保持者によって署名され、署名後に改変されていないことを確認できます。署名に用いた秘密鍵は、ウェブサイトやサーバー上に保管されていません。",
+    "zh-CN": "离线解密器以 minisign 2.0 的 SLH-DSA（FIPS 205，一种后量子签名算法）签署。签名文件是 sumi-decryptor-v1.html.minisig2，密钥 ID 是 449356555BFAB179。使用从可信来源获取的公钥验证签名后，可确认文件由该公钥对应的私钥持有者签署，且签署后未被修改。签名私钥不存放在网站或服务器上。",
+    "ko": "오프라인 복호화 도구는 minisign 2.0의 SLH-DSA(FIPS 205, 포스트 양자 서명 알고리즘의 하나)로 서명되어 있습니다. 서명 파일은 sumi-decryptor-v1.html.minisig2이고 키 ID는 449356555BFAB179입니다. 신뢰할 수 있는 출처에서 받은 공개 키로 서명을 검증하면, 이 파일을 해당 공개 키에 대응하는 개인 키의 보유자가 서명했고 서명 이후 변경되지 않았음을 확인할 수 있습니다. 서명용 개인 키는 웹사이트나 서버에 저장되어 있지 않습니다."
+   }
+  },
+  {
+   "key": "tech.off.p3",
+   "where": "區塊 #offline-decryptor・離線解密器",
+   "text": {
+    "zh-TW": "驗證簽章需要 minisign 2.0 或更新版本，0.12 不支援。",
+    "en": "Verifying the signature requires minisign 2.0 or later; 0.12 does not support it.",
+    "ja": "署名の検証には minisign 2.0 以降が必要で、0.12 では対応していません。",
+    "zh-CN": "验证签名需要 minisign 2.0 或更新版本，0.12 不支持。",
+    "ko": "서명을 검증하려면 minisign 2.0 이상이 필요하며, 0.12는 지원하지 않습니다."
+   }
+  },
+  {
+   "key": "tech.off.p4",
+   "where": "區塊 #offline-decryptor・離線解密器",
+   "text": {
+    "zh-TW": "下載連結與完整的簽章驗證步驟，請見「下載離線解密器」區塊。",
+    "en": "For the download link and the full signature verification steps, see the “Download the offline decryptor” section.",
+    "ja": "ダウンロードリンクと署名検証の手順は、「オフライン復号ツールをダウンロード」のセクションをご覧ください。",
+    "zh-CN": "下载链接与完整的签名验证步骤，请见“下载离线解密器”部分。",
+    "ko": "다운로드 링크와 전체 서명 검증 절차는 \"오프라인 복호화 도구 다운로드\" 항목을 참고하세요."
+   },
+   "href": "/zh-tw/#offline"
+  },
+  {
+   "key": "tech.lib.h2",
+   "where": "區塊 #libraries・開源函式庫與標準",
+   "text": {
+    "zh-TW": "使用的開源函式庫與標準",
+    "en": "Open-source libraries and standards used",
+    "ja": "使用しているオープンソースライブラリーと標準規格",
+    "zh-CN": "使用的开源库与标准",
+    "ko": "사용하는 오픈 소스 라이브러리와 표준"
+   }
+  },
+  {
+   "key": "tech.lib.p1",
+   "where": "區塊 #libraries・開源函式庫與標準",
+   "text": {
+    "zh-TW": "下列項目包含 MIT 授權的密碼學函式庫、瀏覽器內建的 WebCrypto，以及用來驗證離線解密器簽章的 minisign 工具。minisign 採 ISC 授權，各項用途如下。",
+    "en": "The items below include MIT-licensed cryptography libraries, the browser’s built-in WebCrypto, and the minisign tool used to verify the offline decryptor signature. minisign is ISC-licensed. The role of each is listed below.",
+    "ja": "以下の項目には、MIT ライセンスの暗号ライブラリー、ブラウザー内蔵の WebCrypto、およびオフライン復号ツールの署名を検証する minisign ツールが含まれます。minisign は ISC ライセンスを採用しており、各項目の用途は以下のとおりです。",
+    "zh-CN": "下列项目包括 MIT 许可的密码学库、浏览器内置的 WebCrypto，以及用来验证离线解密器签名的 minisign 工具。minisign 采用 ISC 许可，各项用途如下。",
+    "ko": "아래 항목에는 MIT 라이선스의 암호 라이브러리, 브라우저에 내장된 WebCrypto, 그리고 오프라인 복호화 도구의 서명을 검증하는 데 쓰는 minisign 도구가 포함됩니다. minisign은 ISC 라이선스이며, 각 항목의 용도는 다음과 같습니다."
+   }
+  },
+  {
+   "key": "tech.lib.li1",
+   "where": "區塊 #libraries・開源函式庫與標準",
+   "text": {
+    "zh-TW": "@noble/post-quantum 0.8.0：提供 ML-KEM-768 與 X-Wing 混合金鑰封裝的實作。尚未經過獨立審計。",
+    "en": "@noble/post-quantum 0.8.0: provides the ML-KEM-768 and X-Wing hybrid key encapsulation implementations. Not independently audited.",
+    "ja": "@noble/post-quantum 0.8.0：ML-KEM-768 と X-Wing のハイブリッド鍵カプセル化の実装を提供します。独立したセキュリティ監査は受けていません。",
+    "zh-CN": "@noble/post-quantum 0.8.0：提供 ML-KEM-768 与 X-Wing 混合密钥封装的实现。尚未经过独立审计。",
+    "ko": "@noble/post-quantum 0.8.0: ML-KEM-768과 X-Wing 하이브리드 키 캡슐화 구현을 제공합니다. 아직 독립 감사를 받지 않았습니다."
+   },
+   "href": "https://github.com/paulmillr/noble-post-quantum"
+  },
+  {
+   "key": "tech.lib.li2",
+   "where": "區塊 #libraries・開源函式庫與標準",
+   "text": {
+    "zh-TW": "@noble/curves 2.5.0：提供橢圓曲線運算，供 X-Wing 中的 X25519 使用。",
+    "en": "@noble/curves 2.5.0: provides elliptic-curve operations, used for X25519 in X-Wing.",
+    "ja": "@noble/curves 2.5.0：X-Wing の X25519 に使用する楕円曲線演算を提供します。",
+    "zh-CN": "@noble/curves 2.5.0：提供椭圆曲线运算，供 X-Wing 中的 X25519 使用。",
+    "ko": "@noble/curves 2.5.0: 타원 곡선 연산을 제공하며, X-Wing의 X25519에 사용됩니다."
+   },
+   "href": "https://github.com/paulmillr/noble-curves"
+  },
+  {
+   "key": "tech.lib.li3",
+   "where": "區塊 #libraries・開源函式庫與標準",
+   "text": {
+    "zh-TW": "@noble/hashes 2.5.0：提供 SHA-256、SHA-3 等雜湊函式。",
+    "en": "@noble/hashes 2.5.0: provides hash functions such as SHA-256 and SHA-3.",
+    "ja": "@noble/hashes 2.5.0：SHA-256、SHA-3 などのハッシュ関数を提供します。",
+    "zh-CN": "@noble/hashes 2.5.0：提供 SHA-256、SHA-3 等哈希函数。",
+    "ko": "@noble/hashes 2.5.0: SHA-256, SHA-3 등의 해시 함수를 제공합니다."
+   },
+   "href": "https://github.com/paulmillr/noble-hashes"
+  },
+  {
+   "key": "tech.lib.li4",
+   "where": "區塊 #libraries・開源函式庫與標準",
+   "text": {
+    "zh-TW": "hash-wasm 4.13.0：以 WebAssembly 提供 Argon2id 的實作，用於從密碼衍生金鑰。尚未經過獨立審計。",
+    "en": "hash-wasm 4.13.0: provides an Argon2id implementation in WebAssembly, used to derive keys from passwords. Not independently audited.",
+    "ja": "hash-wasm 4.13.0：WebAssembly で Argon2id を実装しており、パスワードから鍵を導出する際に使用します。これまで独立した監査は受けていません。",
+    "zh-CN": "hash-wasm 4.13.0：以 WebAssembly 提供 Argon2id 的实现，用于从密码派生密钥。尚未经过独立审计。",
+    "ko": "hash-wasm 4.13.0: WebAssembly로 Argon2id 구현을 제공하며, 비밀번호에서 키를 유도하는 데 사용됩니다. 아직 독립 감사를 받지 않았습니다."
+   },
+   "href": "https://github.com/Daninet/hash-wasm"
+  },
+  {
+   "key": "tech.lib.li5",
+   "where": "區塊 #libraries・開源函式庫與標準",
+   "text": {
+    "zh-TW": "WebCrypto：瀏覽器內建的密碼學 API，提供 AES-256-GCM 加密、HMAC-SHA-256 驗證碼與 HKDF 金鑰衍生功能。",
+    "en": "WebCrypto: the browser’s built-in cryptography API, providing AES-256-GCM encryption, HMAC-SHA-256 authentication codes and HKDF key derivation.",
+    "ja": "WebCrypto：ブラウザー内蔵の暗号 API で、AES-256-GCM 暗号化、HMAC-SHA-256 認証コード、HKDF 鍵導出を提供します。",
+    "zh-CN": "WebCrypto：浏览器内置的密码学 API，提供 AES-256-GCM 加密、HMAC-SHA-256 验证码与 HKDF 密钥派生功能。",
+    "ko": "WebCrypto: 브라우저에 내장된 암호 API로, AES-256-GCM 암호화, HMAC-SHA-256 인증 코드, HKDF 키 유도 기능을 제공합니다."
+   },
+   "href": "https://www.w3.org/TR/WebCryptoAPI/"
+  },
+  {
+   "key": "tech.lib.li6",
+   "where": "區塊 #libraries・開源函式庫與標準",
+   "text": {
+    "zh-TW": "minisign：離線解密器簽章的驗證工具。",
+    "en": "minisign: the tool for verifying the offline decryptor signature.",
+    "ja": "minisign：オフライン復号ツールの署名を検証するためのツールです。",
+    "zh-CN": "minisign：离线解密器签名的验证工具。",
+    "ko": "minisign: 오프라인 복호화 도구 서명을 검증하는 도구입니다."
+   },
+   "href": "https://jedisct1.github.io/minisign/"
+  },
+  {
+   "key": "tech.lib.p2",
+   "where": "區塊 #libraries・開源函式庫與標準",
+   "text": {
+    "zh-TW": "這些函式庫的審計狀態不一，請參考各專案頁面的說明。",
+    "en": "The audit status of these libraries varies; see each project’s page for details.",
+    "ja": "これらのライブラリーの監査状況はそれぞれ異なります。詳しくは各プロジェクトページの説明を参照してください。",
+    "zh-CN": "这些库的审计状态各不相同，请参考各项目页面的说明。",
+    "ko": "이 라이브러리들의 감사 현황은 각기 다르므로, 각 프로젝트 페이지의 설명을 참고하세요."
+   }
+  },
+  {
+   "key": "tech.std.h3",
+   "where": "區塊 #libraries・開源函式庫與標準・標準與規格",
+   "text": {
+    "zh-TW": "依據的標準與規格",
+    "en": "Standards and specifications",
+    "ja": "準拠する標準・仕様",
+    "zh-CN": "依据的标准与规范",
+    "ko": "준거 표준과 사양"
+   }
+  },
+  {
+   "key": "tech.std.li1",
+   "where": "區塊 #libraries・開源函式庫與標準・標準與規格",
+   "text": {
+    "zh-TW": "RFC 9106：Argon2 記憶體密集型密碼雜湊",
+    "en": "RFC 9106: Argon2 memory-hard password hashing",
+    "ja": "RFC 9106: Argon2 メモリ型パスワードハッシュ",
+    "zh-CN": "RFC 9106：Argon2 内存密集型密码哈希",
+    "ko": "RFC 9106: Argon2 메모리 집약적 비밀번호 해시"
+   },
+   "href": "https://www.rfc-editor.org/rfc/rfc9106"
+  },
+  {
+   "key": "tech.std.li2",
+   "where": "區塊 #libraries・開源函式庫與標準・標準與規格",
+   "text": {
+    "zh-TW": "RFC 9180：混合公鑰加密（HPKE）",
+    "en": "RFC 9180: Hybrid Public Key Encryption (HPKE)",
+    "ja": "RFC 9180: Hybrid Public Key Encryption (HPKE)",
+    "zh-CN": "RFC 9180：混合公钥加密（HPKE）",
+    "ko": "RFC 9180: 하이브리드 공개 키 암호화(HPKE)"
+   },
+   "href": "https://www.rfc-editor.org/rfc/rfc9180"
+  },
+  {
+   "key": "tech.std.li3",
+   "where": "區塊 #libraries・開源函式庫與標準・標準與規格",
+   "text": {
+    "zh-TW": "RFC 5869：HKDF 金鑰衍生函式",
+    "en": "RFC 5869: HKDF key derivation function",
+    "ja": "RFC 5869: HKDF 鍵導出関数",
+    "zh-CN": "RFC 5869：HKDF 密钥派生函数",
+    "ko": "RFC 5869: HKDF 키 유도 함수"
+   },
+   "href": "https://www.rfc-editor.org/rfc/rfc5869"
+  },
+  {
+   "key": "tech.std.li4",
+   "where": "區塊 #libraries・開源函式庫與標準・標準與規格",
+   "text": {
+    "zh-TW": "RFC 7748：X25519 橢圓曲線金鑰交換",
+    "en": "RFC 7748: X25519 elliptic-curve key exchange",
+    "ja": "RFC 7748: X25519 楕円曲線鍵交換",
+    "zh-CN": "RFC 7748：X25519 椭圆曲线密钥交换",
+    "ko": "RFC 7748: X25519 타원 곡선 키 교환"
+   },
+   "href": "https://www.rfc-editor.org/rfc/rfc7748"
+  },
+  {
+   "key": "tech.std.li5",
+   "where": "區塊 #libraries・開源函式庫與標準・標準與規格",
+   "text": {
+    "zh-TW": "FIPS 203：ML-KEM 模組格基金鑰封裝標準",
+    "en": "FIPS 203: ML-KEM module-lattice-based key-encapsulation mechanism standard",
+    "ja": "FIPS 203: ML-KEM モジュール格子鍵カプセル化標準",
+    "zh-CN": "FIPS 203：ML-KEM 基于模格的密钥封装标准",
+    "ko": "FIPS 203: ML-KEM 모듈 격자 기반 키 캡슐화 표준"
+   },
+   "href": "https://doi.org/10.6028/NIST.FIPS.203"
+  },
+  {
+   "key": "tech.std.li6",
+   "where": "區塊 #libraries・開源函式庫與標準・標準與規格",
+   "text": {
+    "zh-TW": "FIPS 205：SLH-DSA 無狀態雜湊式數位簽章標準",
+    "en": "FIPS 205: SLH-DSA stateless hash-based digital signature standard",
+    "ja": "FIPS 205: SLH-DSA ステートレスハッシュベースデジタル署名標準",
+    "zh-CN": "FIPS 205：SLH-DSA 无状态哈希数字签名标准",
+    "ko": "FIPS 205: SLH-DSA 무상태 해시 기반 디지털 서명 표준"
+   },
+   "href": "https://doi.org/10.6028/NIST.FIPS.205"
+  },
+  {
+   "key": "tech.std.li7",
+   "where": "區塊 #libraries・開源函式庫與標準・標準與規格",
+   "text": {
+    "zh-TW": "NIST SP 800-38D：AES-GCM 運作模式",
+    "en": "NIST SP 800-38D: AES-GCM mode of operation",
+    "ja": "NIST SP 800-38D: AES-GCM 動作モード",
+    "zh-CN": "NIST SP 800-38D：AES-GCM 工作模式",
+    "ko": "NIST SP 800-38D: AES-GCM 운용 모드"
+   },
+   "href": "https://doi.org/10.6028/NIST.SP.800-38D"
+  },
+  {
+   "key": "tech.std.li8",
+   "where": "區塊 #libraries・開源函式庫與標準・標準與規格",
+   "text": {
+    "zh-TW": "X-Wing 混合金鑰封裝（IETF 草案 draft-connolly-cfrg-xwing-kem-10，由 @noble/post-quantum 0.8.0 實作）",
+    "en": "X-Wing hybrid key encapsulation (IETF draft draft-connolly-cfrg-xwing-kem-10, implemented by @noble/post-quantum 0.8.0)",
+    "ja": "X-Wing ハイブリッド鍵カプセル化（IETF ドラフト draft-connolly-cfrg-xwing-kem-10、@noble/post-quantum 0.8.0 で実装）",
+    "zh-CN": "X-Wing 混合密钥封装（IETF 草案 draft-connolly-cfrg-xwing-kem-10，由 @noble/post-quantum 0.8.0 实现）",
+    "ko": "X-Wing 하이브리드 키 캡슐화(IETF 초안 draft-connolly-cfrg-xwing-kem-10, @noble/post-quantum 0.8.0 구현)"
+   },
+   "href": "https://datatracker.ietf.org/doc/draft-connolly-cfrg-xwing-kem/10/"
+  },
+  {
+   "key": "tech.std.li9",
+   "where": "區塊 #libraries・開源函式庫與標準・標準與規格",
+   "text": {
+    "zh-TW": "BIP-350：Bech32m 金鑰文字編碼",
+    "en": "BIP-350: Bech32m encoding for key text",
+    "ja": "BIP-350: Bech32m 鍵文字列エンコーディング",
+    "zh-CN": "BIP-350：Bech32m 密钥文本编码",
+    "ko": "BIP-350: Bech32m 키 텍스트 인코딩"
+   },
+   "href": "https://github.com/bitcoin/bips/blob/master/bip-0350.mediawiki"
+  },
+  {
+   "key": "tech.std.li10",
+   "where": "區塊 #libraries・開源函式庫與標準・標準與規格",
+   "text": {
+    "zh-TW": "POSIX.1-2001 pax 封存格式",
+    "en": "POSIX.1-2001 pax archive format",
+    "ja": "POSIX.1-2001 pax アーカイブ形式",
+    "zh-CN": "POSIX.1-2001 pax 归档格式",
+    "ko": "POSIX.1-2001 pax 아카이브 형식"
+   },
+   "href": "https://pubs.opengroup.org/onlinepubs/009695399/utilities/pax.html"
+  },
+  {
+   "key": "tech.lim.h2",
+   "where": "區塊 #limits・已知限制",
+   "text": {
+    "zh-TW": "已知限制",
+    "en": "Known limitations",
+    "ja": "既知の制限",
+    "zh-CN": "已知限制",
+    "ko": "알려진 제한 사항"
+   }
+  },
+  {
+   "key": "tech.lim.p1",
+   "where": "區塊 #limits・已知限制",
+   "text": {
+    "zh-TW": "SumiSeal 用加密保護檔案內容，但仍有以下限制：",
+    "en": "SumiSeal protects file contents with encryption, but the following limitations remain:",
+    "ja": "SumiSeal はファイルの内容を暗号化して保護しますが、以下の制限があります。",
+    "zh-CN": "SumiSeal 用加密保护文件内容，但仍有以下限制：",
+    "ko": "SumiSeal은 암호화로 파일 내용을 보호하지만, 다음과 같은 제한이 있습니다."
+   }
+  },
+  {
+   "key": "tech.lim.li1",
+   "where": "區塊 #limits・已知限制",
+   "text": {
+    "zh-TW": "裝置遭到入侵：如果你的電腦或手機有惡意程式，或瀏覽器擴充功能有權限讀取頁面內容，加密前的檔案、輸入的密碼與金鑰都可能被讀取。SumiSeal 無法防護這類風險。",
+    "en": "Compromised devices: if your computer or phone has malware, or a browser extension has permission to read page contents, files before encryption and the passwords and keys you enter may be read. SumiSeal cannot protect against this kind of risk.",
+    "ja": "端末が侵害される場合: お使いのパソコンやスマートフォンに悪意のあるプログラムが存在する場合や、ブラウザー拡張機能がページの内容を読み取る権限を持つ場合、暗号化前のファイル、入力したパスワード、鍵が読み取られる可能性があります。SumiSeal はこのようなリスクを防ぐことはできません。",
+    "zh-CN": "设备被入侵：如果你的电脑或手机中有恶意程序，或浏览器扩展有权限读取页面内容，加密前的文件、输入的密码与密钥都可能被读取。SumiSeal 无法防范这类风险。",
+    "ko": "기기 침해: 컴퓨터나 휴대폰에 악성 프로그램이 있거나, 페이지 내용을 읽을 권한이 있는 브라우저 확장 프로그램이 있으면 암호화 전의 파일과 입력한 비밀번호, 키가 읽힐 수 있습니다. SumiSeal은 이러한 위험을 막을 수 없습니다."
+   }
+  },
+  {
+   "key": "tech.lim.li2",
+   "where": "區塊 #limits・已知限制",
+   "text": {
+    "zh-TW": "密碼強度不足：密碼模式的保護力取決於密碼強度。強度估算僅供初步參考，通過檢查不代表密碼已足夠強。",
+    "en": "Weak passwords: protection in password mode depends on password strength. The strength estimate is only a rough guide; passing the check does not mean the password is strong enough.",
+    "ja": "パスワード強度の不足: パスワードモードの保護力はパスワードの強度に依存します。強度の推定値はあくまで参考であり、チェックを通過したからといってパスワードが十分に強いとは限りません。",
+    "zh-CN": "密码强度不足：密码模式的保护能力取决于密码强度。强度估算仅供初步参考，通过检查不代表密码已经足够强。",
+    "ko": "약한 비밀번호: 비밀번호 모드의 보호 수준은 비밀번호 강도에 달려 있습니다. 강도 추정은 초기 참고용일 뿐이며, 검사를 통과했다고 해서 비밀번호가 충분히 강하다는 뜻은 아닙니다."
+   }
+  },
+  {
+   "key": "tech.lim.li3",
+   "where": "區塊 #limits・已知限制",
+   "text": {
+    "zh-TW": "遺失無法找回：密碼、私鑰與救援金鑰檔都由你自行保管。若遺失解密所需的資料，SumiSeal 無法代為找回，也無法代為解開檔案。",
+    "en": "Lost items cannot be recovered: you keep your own passwords, private keys and recovery key files. If you lose what is needed to decrypt, SumiSeal cannot recover it for you or decrypt the files for you.",
+    "ja": "紛失した場合の復元不可：パスワード、秘密鍵、復旧鍵ファイルはすべてご自身で保管してください。復号に必要なデータを紛失した場合、SumiSeal では代わりに復元したり、ファイルを代わりに復号したりすることはできません。",
+    "zh-CN": "丢失无法找回：密码、私钥与恢复密钥文件都由你自行保管。如果丢失解密所需的信息，SumiSeal 无法帮你找回，也无法帮你解开文件。",
+    "ko": "분실 시 복구 불가: 비밀번호, 개인 키, 복구 키 파일은 모두 사용자가 직접 보관합니다. 복호화에 필요한 정보를 잃어버리면 SumiSeal은 대신 찾아 드릴 수 없으며, 파일을 대신 열어 드릴 수도 없습니다."
+   }
+  },
+  {
+   "key": "tech.lim.li4",
+   "where": "區塊 #limits・已知限制",
+   "text": {
+    "zh-TW": "無法確認寄件者身分：成功解密無法證明寄件者的身分或可信程度。任何持有你的公鑰的人，都能產生可通過驗證的 .senc。",
+    "en": "Sender identity cannot be confirmed: successful decryption does not prove who the sender is or whether they can be trusted. Anyone who has your public key can create a .senc that passes verification.",
+    "ja": "送信者の身元確認不可: 復号に成功したとしても、送信者の身元や信頼性が証明されるわけではありません。あなたの公開鍵を持つ者であれば、誰でも検証を通過する .senc を生成できます。",
+    "zh-CN": "无法确认发件人身份：解密成功不能证明发件人的身份或可信程度。任何持有你的公钥的人，都能生成可通过验证的 .senc。",
+    "ko": "보낸 사람의 신원 확인 불가: 복호화에 성공해도 보낸 사람의 신원이나 신뢰도는 증명되지 않습니다. 내 공개 키를 가진 사람은 누구나 검증을 통과하는 .senc를 만들 수 있습니다."
+   }
+  },
+  {
+   "key": "tech.lim.li5",
+   "where": "區塊 #limits・已知限制",
+   "text": {
+    "zh-TW": "密碼或金鑰日後外洩：如果密碼、私鑰或救援金鑰檔日後外洩，先前受它們保護的檔案也能被解開。",
+    "en": "Later exposure of passwords or keys: if a password, private key or recovery key file is exposed later, files previously protected by it can also be decrypted.",
+    "ja": "パスワードや鍵の将来の漏えい：パスワード、秘密鍵、復旧鍵ファイルが将来漏えいした場合、それらによって保護されていた以前のファイルも復号される可能性があります。",
+    "zh-CN": "密码或密钥日后泄露：如果密码、私钥或恢复密钥文件日后泄露，之前受它们保护的文件也能被解开。",
+    "ko": "비밀번호나 키의 향후 유출: 비밀번호, 개인 키 또는 복구 키 파일이 나중에 유출되면, 이전에 그것으로 보호한 파일도 열릴 수 있습니다."
+   }
+  },
+  {
+   "key": "tech.lim.li6",
+   "where": "區塊 #limits・已知限制",
+   "text": {
+    "zh-TW": "殘留資料：瀏覽器與作業系統可能在記憶體或暫存空間留下資料，SumiSeal 無法保證完全清除。使用「複製」按鈕後，密碼會留在剪貼簿中，可能被其他應用程式讀取，或同步到其他裝置；用完請自行清除剪貼簿，SumiSeal 不會自動清除。",
+    "en": "Leftover data: the browser and operating system may leave data in memory or temporary storage, and SumiSeal cannot guarantee it is fully cleared. After you use the “Copy” button, the password stays in the clipboard, where other apps may read it or it may be synced to other devices. Clear the clipboard yourself when you are done; SumiSeal does not clear it automatically.",
+    "ja": "残留データの可能性: ブラウザーやオペレーティングシステムが、メモリや一時領域にデータを残すことがあります。SumiSeal では完全に消去することを保証できません。「コピー」ボタンを使用すると、パスワードはクリップボードに残り、他のアプリケーションによって読み取られたり、他の端末に同期されたりする可能性があります。使用後はご自身でクリップボードを消去してください。SumiSeal は自動的に消去しません。",
+    "zh-CN": "残留数据：浏览器与操作系统可能在内存或临时存储空间中留下数据，SumiSeal 无法保证完全清除。使用“复制”按钮后，密码会留在剪贴板中，可能被其他应用读取，或同步到其他设备；用完请自行清除剪贴板，SumiSeal 不会自动清除。",
+    "ko": "잔여 데이터: 브라우저와 운영 체제가 메모리나 임시 저장 공간에 데이터를 남길 수 있으며, SumiSeal은 이를 완전히 지운다고 보장할 수 없습니다. \"복사\" 버튼을 사용하면 비밀번호가 클립보드에 남아 다른 앱이 읽거나 다른 기기로 동기화될 수 있습니다. 사용이 끝나면 클립보드를 직접 지워 주세요. SumiSeal은 자동으로 지우지 않습니다."
+   }
+  },
+  {
+   "key": "tech.lim.li7",
+   "where": "區塊 #limits・已知限制",
+   "text": {
+    "zh-TW": "加密檔仍會透露部分資訊：.senc 的檔案大小大致反映內容大小；標頭也會顯示金鑰槽的種類與數量。",
+    "en": "Encrypted files still reveal some information: the size of a .senc file roughly reflects the size of its contents, and the header shows the types and number of key slots.",
+    "ja": "暗号化ファイルからの情報漏れ: .senc のファイルサイズは内容のおおよその大きさを示す場合があります。また、ヘッダーから鍵スロットの種類や数も表れます。",
+    "zh-CN": "加密文件仍会透露部分信息：.senc 的文件大小大致反映内容大小；头部也会显示密钥槽的种类与数量。",
+    "ko": "암호화 파일에서도 일부 정보가 드러남: .senc의 파일 크기는 내용의 크기를 대략 반영하며, 헤더에서도 키 슬롯의 종류와 개수를 알 수 있습니다."
+   }
+  },
+  {
+   "key": "tech.lim.li8",
+   "where": "區塊 #limits・已知限制",
+   "text": {
+    "zh-TW": "尚未經過獨立審計：@noble/post-quantum 與 hash-wasm 尚未經過獨立審計；SumiSeal 的 .senc 格式與實作也尚未經過第三方審計。",
+    "en": "Not independently audited: @noble/post-quantum and hash-wasm have not been independently audited, and SumiSeal’s .senc format and implementation have not been audited by a third party.",
+    "ja": "独立した監査未実施: @noble/post-quantum および hash-wasm は独立した機関による監査を受けていません。また、SumiSeal の .senc 形式および実装も第三者による監査を受けていません。",
+    "zh-CN": "尚未经过独立审计：@noble/post-quantum 与 hash-wasm 尚未经过独立审计；SumiSeal 的 .senc 格式与实现也尚未经过第三方审计。",
+    "ko": "독립 감사 미실시: @noble/post-quantum과 hash-wasm은 아직 독립 감사를 받지 않았으며, SumiSeal의 .senc 형식과 구현도 아직 제3자 감사를 받지 않았습니다."
+   }
+  },
+  {
+   "key": "tech.lim.li9",
+   "where": "區塊 #limits・已知限制",
+   "text": {
+    "zh-TW": "不保證未來的安全性：演算法或實作日後都可能被發現弱點，SumiSeal 不對未來的安全性做任何保證。",
+    "en": "No guarantee of future security: weaknesses may be found in the algorithms or the implementation later, and SumiSeal makes no guarantee about future security.",
+    "ja": "将来の安全性の不保障: アルゴリズムや実装に将来弱点が見つかる可能性があります。SumiSeal は将来の安全性について一切保証しません。",
+    "zh-CN": "不保证未来的安全性：算法或实现日后都可能被发现弱点，SumiSeal 不对未来的安全性做任何保证。",
+    "ko": "미래의 안전성은 보장하지 않음: 알고리즘이나 구현에서 나중에 약점이 발견될 수 있으며, SumiSeal은 미래의 안전성을 어떤 식으로도 보장하지 않습니다."
+   }
+  }
+ ]
+}

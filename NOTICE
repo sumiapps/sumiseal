@@ -1,0 +1,21 @@
+SumiSeal
+Copyright (C) 2026 Sumiapps
+
+The source code in this repository is licensed under the GNU Affero General
+Public License, version 3 only (AGPL-3.0-only). See LICENSE.
+
+The Sumiapps and SumiSeal names, the Sumi mark, the SumiSeal wordmark and
+logos, illustrations, the Open Graph image, and the website copy are NOT
+licensed under the AGPL. They are © 2026 Sumiapps, all rights reserved.
+See BRAND.md for the exact list of files and what forks must do.
+
+The shared UI files under app/src/shared/* are also used on other Sumiapps
+sites; this copy is licensed under AGPL-3.0-only, while the brand marks inside
+stay reserved per BRAND.md.
+
+spec/SENC_V1_SPEC.md is dedicated under CC0 1.0 Universal (stated at the top
+of that file) while the source code in this repository is AGPL-3.0-only, so
+that anyone can implement the .senc format.
+
+Third-party packages bundled into the built output (@noble/post-quantum,
+@noble/curves, @noble/hashes, hash-wasm) keep their own licenses (MIT).

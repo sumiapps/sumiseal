@@ -1,0 +1,85 @@
+/* Sumi V3 unified footer. One stylesheet for all five sites (Sumiscale, SumiSeed, SumiForm, SumiFrame, SumiRedact).
+   Loaded after each site's own CSS; every rule is scoped to footer[data-sumi-footer="v3"]. */
+footer.sumi-foot[data-sumi-footer="v3"]{display:block;margin:64px 0 0;padding:44px 0 24px;border:0;border-top:1px solid var(--line);background:var(--bg);color:var(--sub);font-size:14px;line-height:1.5;font-weight:400;text-align:left}
+footer.sumi-foot[data-sumi-footer="v3"] :is(p,ul,li,small,section,div){margin:0;padding:0;max-width:none;flex-basis:auto}
+footer.sumi-foot[data-sumi-footer="v3"] ul{list-style:none}
+footer.sumi-foot[data-sumi-footer="v3"] a{color:var(--sub);font-size:13.5px;font-weight:400;text-decoration:none;text-underline-offset:4px}
+footer.sumi-foot[data-sumi-footer="v3"] a:hover{color:var(--ink)}
+footer.sumi-foot[data-sumi-footer="v3"] .sumi-foot-wrap{width:min(1296px,89vw);max-width:none;margin:0 auto;padding:0;display:block}
+footer.sumi-foot[data-sumi-footer="v3"] .sumi-lockup{height:24px;width:calc(24px * var(--lockup-ar,4.4))}
+
+/* Top grid: brand (left) + 4 nav columns, identical on every site */
+footer.sumi-foot[data-sumi-footer="v3"] .sumi-foot-top{display:grid;grid-template-columns:minmax(240px,1.5fr) minmax(0,4fr);gap:32px 40px;align-items:start}
+footer.sumi-foot[data-sumi-footer="v3"] .sumi-foot-brand{display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-width:0}
+footer.sumi-foot[data-sumi-footer="v3"] .sumi-foot-brand-row{display:flex;align-items:center;gap:12px;margin:0 0 4px}
+footer.sumi-foot[data-sumi-footer="v3"] .sumi-foot-brand-row a{display:inline-flex;align-items:center}
+footer.sumi-foot[data-sumi-footer="v3"] .sumi-foot-tagline{color:var(--silver);font-size:14px;line-height:1.65;max-width:36ch}
+footer.sumi-foot[data-sumi-footer="v3"] .sumi-foot-free{color:var(--sub);font-size:13px;line-height:1.5}
+footer.sumi-foot[data-sumi-footer="v3"] .foot-stores{margin-top:6px}
+footer.sumi-foot[data-sumi-footer="v3"] .foot-stores .foot-col-title{margin:0 0 6px}
+footer.sumi-foot[data-sumi-footer="v3"] .foot-stores ul{display:flex;flex-wrap:wrap;gap:4px 14px}
+footer.sumi-foot[data-sumi-footer="v3"] .foot-stores a{display:inline-flex;align-items:center;gap:6px;min-height:28px;font-size:13px;white-space:nowrap}
+footer.sumi-foot[data-sumi-footer="v3"] .foot-stores a>svg:first-child{width:16px;height:16px;flex:none}
+footer.sumi-foot[data-sumi-footer="v3"] .foot-stores a>svg.art-layer{width:11px;height:11px;flex:none;opacity:.7}
+footer.sumi-foot[data-sumi-footer="v3"] .sumi-foot-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;position:static;inset:auto;width:auto;margin:0;padding:0;border:0;background:none;box-shadow:none;align-items:start}
+footer.sumi-foot[data-sumi-footer="v3"] .sumi-foot-col{min-width:0}
+footer.sumi-foot[data-sumi-footer="v3"] .sumi-foot-col-title,footer.sumi-foot[data-sumi-footer="v3"] .foot-col-title{margin:0 0 10px;color:var(--ink);font-size:15px;font-weight:600;line-height:1.4;letter-spacing:.01em}
+footer.sumi-foot[data-sumi-footer="v3"] .sumi-foot-list{display:grid;gap:2px}
+footer.sumi-foot[data-sumi-footer="v3"] .sumi-foot-list a{display:inline-flex;align-items:center;min-height:30px;overflow-wrap:anywhere;font-size:13.5px;font-weight:400}
+
+footer.sumi-foot[data-sumi-footer="v3"] .sumi-foot-list a[aria-current]{color:var(--ink);font-weight:600}
+
+/* Sumi family services */
+footer.sumi-foot[data-sumi-footer="v3"] .sumi-foot-services{margin-top:32px;padding-top:20px;border-top:1px solid var(--line)}
+footer.sumi-foot[data-sumi-footer="v3"] .sumi-services-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 24px;margin:0 0 12px}
+footer.sumi-foot[data-sumi-footer="v3"] .sumi-services-title{display:inline-flex;align-items:center;gap:8px;color:var(--ink);font-size:13px;font-weight:650;line-height:1.4;margin:0;padding:0}
+footer.sumi-foot[data-sumi-footer="v3"] /* r3c: children are display:block, so baseline alignment pinned them to the top of the 44px tap target; center them instead */
+footer.sumi-foot[data-sumi-footer="v3"] .sumi-services-all{display:inline-flex;align-items:center;gap:8px;white-space:nowrap;font-size:13px;margin:0;padding:0}
+footer.sumi-foot[data-sumi-footer="v3"] .sumi-services-all>span{display:inline-flex;align-items:center}
+footer.sumi-foot[data-sumi-footer="v3"] .sumi-services-all-name{color:var(--ink);font-size:13px;font-weight:500}
+footer.sumi-foot[data-sumi-footer="v3"] .sumi-services-all-host{color:var(--sub);font-size:13px;font-weight:400}
+footer.sumi-foot[data-sumi-footer="v3"] .sumi-services-all-arrow{color:var(--sub);font-size:13px;font-weight:400}
+footer.sumi-foot[data-sumi-footer="v3"] .sumi-services-list{display:flex;flex-direction:row;grid-template-columns:none;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 24px}
+footer.sumi-foot[data-sumi-footer="v3"] .sumi-services-list>li{flex:0 0 auto;min-width:0}
+footer.sumi-foot[data-sumi-footer="v3"] .sumi-services-list a{display:inline-flex;flex-direction:row;flex-wrap:nowrap;align-items:baseline;justify-content:flex-start;overflow-wrap:normal;gap:8px;min-height:30px;white-space:nowrap;font-size:13px}
+footer.sumi-foot[data-sumi-footer="v3"] .sumi-services-name{color:var(--ink);font-size:13px;font-weight:500;white-space:nowrap}
+footer.sumi-foot[data-sumi-footer="v3"] .sumi-services-desc{color:var(--sub);font-size:13px;font-weight:400;white-space:nowrap}
+footer.sumi-foot[data-sumi-footer="v3"] .sumi-services-list a[aria-current="page"] .sumi-services-name{text-decoration:underline;text-decoration-color:var(--edge);text-decoration-thickness:1px;text-underline-offset:5px}
+
+/* Bottom bar: copyright left, SemVer link right */
+footer.sumi-foot[data-sumi-footer="v3"] .sumi-foot-bottom{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin-top:24px;padding-top:18px;border-top:1px solid var(--line)}
+footer.sumi-foot[data-sumi-footer="v3"] .sumi-foot-copy{color:var(--sub);font-size:13px;font-weight:400}
+footer.sumi-foot[data-sumi-footer="v3"] .sumi-foot-right{display:inline-flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:6px 14px;margin-left:auto}
+footer.sumi-foot[data-sumi-footer="v3"] .sumi-foot-right>:is(span,div):empty{display:none}
+footer.sumi-foot[data-sumi-footer="v3"] .sumi-foot-right .sumi-foot-meta,footer.sumi-foot[data-sumi-footer="v3"] .sumi-foot-right .offline-status{color:var(--sub);font-size:12px;font-weight:400}
+footer.sumi-foot[data-sumi-footer="v3"] .sumi-foot-right .update-banner{font-size:12px;color:var(--sub)}
+footer.sumi-foot[data-sumi-footer="v3"] .sumi-foot-version{display:inline-flex;align-items:center;min-height:26px;padding:0 10px;border:1px solid var(--line);border-radius:999px;color:var(--sub);font:500 12.5px/1 var(--mono);letter-spacing:.02em;white-space:nowrap}
+footer.sumi-foot[data-sumi-footer="v3"] .sumi-foot-version:hover{border-color:var(--edge);color:var(--ink)}
+footer.sumi-foot[data-sumi-footer="v3"] .sumi-foot-version:focus-visible{outline:var(--focus);outline-offset:2px}
+
+@media (max-width:960px){
+  footer.sumi-foot[data-sumi-footer="v3"] .sumi-foot-top{grid-template-columns:minmax(0,1fr);gap:28px}
+  footer.sumi-foot[data-sumi-footer="v3"] .sumi-foot-nav{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
+@media (max-width:720px){
+  footer.sumi-foot[data-sumi-footer="v3"]{padding:36px 0 20px;margin-top:48px}
+  footer.sumi-foot[data-sumi-footer="v3"] .sumi-foot-wrap{width:94vw}
+  footer.sumi-foot[data-sumi-footer="v3"] .sumi-foot-nav{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 18px}
+  footer.sumi-foot[data-sumi-footer="v3"] .sumi-services-list{justify-content:flex-start;gap:2px 22px}
+  /* r3b: bottom bar never wraps; copyright takes the free space (and wraps itself), version pill stays pinned right on every site */
+  footer.sumi-foot[data-sumi-footer="v3"] .sumi-foot-bottom{flex-wrap:nowrap;justify-content:space-between;align-items:center;gap:12px}
+  footer.sumi-foot[data-sumi-footer="v3"] .sumi-foot-copy{flex:1 1 auto;min-width:0}
+  footer.sumi-foot[data-sumi-footer="v3"] .sumi-foot-right{flex:0 0 auto;margin-left:auto;justify-content:flex-end}
+}
+
+.sumi-foot a[href="https://x.com/sumiapps"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42em;
+}
+.sumi-foot .sumi-x-icon {
+  flex: 0 0 auto;
+  width: 13px;
+  height: 13px;
+  display: inline-block;
+}

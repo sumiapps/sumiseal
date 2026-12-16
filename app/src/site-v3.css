@@ -1,0 +1,153 @@
+:root { --mark:url(/_brand/sumi-mark-dark.svg); --lockup:url(/_brand/sumiseal-lockup-v1-dark.svg); --lockup-ar:4.18 }
+:root[data-theme=light] { --mark:url(/_brand/sumi-mark.svg); --lockup:url(/_brand/sumiseal-lockup-v1-light.svg) }
+.sumi-lockup { background-image:var(--lockup) }
+.sumi-mark { background-image:var(--mark) }
+header .brand,footer .brand { gap:7px; letter-spacing:-.65px }
+footer.sumi-foot[data-sumi-footer=v3] .sumi-foot-brand a.brand { font-size:21px; font-weight:700; color:var(--ink) }
+.art-layer,[data-icon],.empty::before,.empty::after,.eyebrow::before { pointer-events:none; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none }
+[data-icon] { display:inline-flex; flex:none }
+.sr { position:absolute; clip-path:inset(50%); width:1px; height:1px }
+#action { width:228px; flex:none }
+.intro h1 { text-wrap:pretty }
+.workspace { align-items:stretch }
+.controls { align-self:start; gap:16px }
+.stack { gap:16px }
+.local { display:flex; align-items:center; gap:9px; font-size:15px; font-weight:600; color:var(--silver); border-bottom:var(--hair); padding-bottom:16px }
+#settings { gap:18px }
+#pw,#pq { gap:12px }
+#pq small,#remember { line-height:1.55 }
+.password-row { position:relative }
+#password-input { padding-right:46px }
+#reveal { position:absolute; top:0; right:1px; color:var(--sub) }
+#reveal[aria-pressed=true],#weak-reason { color:var(--accent) }
+.meter { display:flex; align-items:center; gap:12px; margin:7px 0 0 }
+.meter small,#capacity,.caption { font-size:var(--xs) }
+#capacity { text-align:center; margin-top:-6px }
+#strength-bar { width:100% }
+.check { display:flex; align-items:center; gap:8px; cursor:pointer; margin-bottom:-12px }
+.grow { flex:1 1 200px }
+#drop { width:100%; cursor:pointer }
+.empty canvas { margin:-12px auto 0 }
+.empty .caption { display:block; margin:0 auto 26px; letter-spacing:.05em }
+.centered { justify-content:center; gap:10px }
+.empty button { min-width:136px; min-height:48px }
+#drop p { margin-top:14px }
+.packet { border:1px solid var(--edge); background:var(--raised); border-radius:12px; width:112px; margin:0 auto 32px; padding:22px; display:grid; justify-items:center; gap:10px }
+.packet svg { width:38px; height:38px; color:var(--silver) }
+#stage.work { display:grid; gap:16px; align-content:start; border:0; box-shadow:none; background:none; overflow:visible }
+#stage.work.drag { outline:var(--focus); outline-color:var(--accent) }
+#stage .queue { margin:0; max-height:470px; overflow:auto }
+#stage .file { grid-template-columns:minmax(0,1fr) auto auto; gap:10px }
+#stage .file bdi { overflow-wrap:anywhere }
+#stage .file small { font-family:var(--mono); white-space:nowrap }
+#stage .panel h2 { font-size:18px }
+#stage .panel h2 span { margin-right:10px; color:var(--accent) }
+#stage .row { align-items:end }
+#stage .row button { min-height:46px }
+#stage .row label { flex:1 1 185px; max-width:100% }
+#status progress { width:100%; margin-top:12px }
+#stage .banner { text-align:left; margin:12px }
+#keys button { flex:1 1 auto }
+#verified { color:var(--silver) }
+#verified::before { content:"✓ "; color:var(--accent) }
+#verified:not([hidden]) ~ * { display:none }
+code { font:var(--sm)/1.6 var(--mono); overflow-wrap:anywhere }
+#fpBox code { display:block; margin:8px 0 }
+#fingerprint { padding:12px; background:var(--bg); border-radius:var(--control) }
+.read h2 { margin-bottom:16px }
+.read summary { display:flex; justify-content:space-between; padding:10px 0; text-align:left; list-style:none }
+.read summary::after { content:"+"; font:20px var(--mono) }
+.read details[open] summary::after { content:"−" }
+.read details+details { border-top:var(--hair) }
+.read a.solid { border-radius:var(--control); text-align:center }
+pre { color:var(--sub); white-space:pre-wrap; overflow-wrap:anywhere; font-size:var(--sm) }
+p,button,small,label,.seg,summary,.sumi-foot { overflow-wrap:anywhere }
+input[type=file] { font-size:13px }
+@media(max-width:768px) {
+  #action { width:100%; margin-top:18px }
+  .intro { padding:22px 0 16px }
+  .intro h1 { font-size:clamp(23px,6.5vw,28px); margin:8px 0 }
+  .intro p { line-height:1.65 }
+  .controls { gap:16px }
+  #stage .queue { max-height:310px }
+  .empty .caption { margin-bottom:16px }
+  .empty canvas { margin-top:-16px }
+  .empty h2 { margin-bottom:14px }
+  .empty button { min-width:0; padding-inline:14px }
+  .empty .row { gap:8px }
+  #drop p { margin:12px 14px 0 }
+  #stage .file { grid-template-columns:1fr auto; gap:0 8px }
+  #stage .file small { grid-row:2 }
+  #stage .file button { grid-column:2; grid-row:1/3 }
+  #stage .row { gap:10px }
+  #stage .row label { flex-basis:100% }
+  #stage .row button { padding-inline:12px }
+  input:not([type=file]),textarea,select { font-size:16px }
+  header #language { padding:0 5px }
+  .seg>label { line-height:1.25 }
+}
+@media(max-width:350px) { .bar .brand { font-size:16px } #language svg.art-layer { display:none } }
+@media(prefers-reduced-motion:reduce) { #art { animation:none; transition:none } }
+#art.compact { aspect-ratio:340/130; width:min(340px,100%) }
+@supports not selector(:has(input)) {
+  .seg>label { position:relative; flex:1; display:grid; place-items:center; min-height:44px; text-align:center }
+  .seg>label input[type=radio] { appearance:none; border-color:transparent; background:none; opacity:1 }
+  .seg>label input[type=radio]:checked { border-color:var(--accent) }
+}
+
+/* offline decryptor verification block */
+.verify{margin-top:18px;padding-top:14px;border-top:var(--hair)}
+.verify h3{font-size:1rem;margin:0 0 8px}
+.verify p{margin:8px 0}
+.verify ul{margin:4px 0 8px;padding-left:20px}
+.verify code.verify-pub{display:block;word-break:break-all;font-size:.85em}
+/* five footer columns (language, SumiSeal, how to use, privacy, contact). The family footer.css is untouched; this only widens the grid on desktop. */
+@media (min-width:961px){footer.sumi-foot[data-sumi-footer="v3"] .sumi-foot-nav.has-contact{grid-template-columns:repeat(5,minmax(0,1fr))}}
+/* copy-password button, live feedback and clipboard reminder */
+.copy-password-row { display:flex; flex-wrap:wrap; align-items:center; gap:6px 10px }
+.copy-password-row[hidden] { display:none }
+#copy-password { min-height:36px; padding:4px 14px; font-size:var(--xs) }
+.copy-status { font-size:var(--xs); color:var(--accent) }
+.copy-status:empty { display:none }
+.copy-status.copy-failed { color:var(--ink) }
+#copy-note { flex:1 1 100%; font-size:var(--xs); line-height:1.55; color:var(--sub) }
+
+/* /technology/: CSS/inline-SVG diagrams only (no bitmaps). */
+.tech-page .tech-lead{font-size:17px;color:var(--ink)}
+.tech-page .tech-note{padding:12px 16px;border:var(--hair);border-radius:var(--control);color:var(--ink)}
+.tech-fig{margin:24px 0;padding:20px;background:var(--panel);border:var(--hair);border-radius:var(--control)}
+.tech-fig figcaption{margin-top:14px;color:var(--sub);font-size:13px;line-height:1.6}
+.tf-flow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.tf-col{display:flex;flex-direction:column;gap:8px}
+.tf-box{display:inline-block;padding:8px 12px;border:var(--hair);border-radius:var(--control);font-size:14px;line-height:1.4;color:var(--ink)}
+.tf-accent{border-color:currentColor}
+.tf-arrow{flex:none;color:var(--sub)}
+.tf-bar{display:flex;flex-wrap:wrap;gap:4px}
+.tf-seg{flex:1 1 auto;min-width:76px;padding:10px 8px;border:var(--hair);border-radius:6px;text-align:center;font-size:14px;line-height:1.4;color:var(--ink)}
+.tf-seg small{display:block;margin-top:2px;color:var(--sub);font:12px/1.4 var(--mono)}
+.tf-h,.tf-s,.tf-m{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.tf-gap{flex:0 0 auto;min-width:40px;border-style:dashed;color:var(--sub)}
+footer.sumi-foot[data-sumi-footer=v3] .sumi-foot-tech{margin-top:10px;font-size:13px;line-height:1.5}
+footer.sumi-foot[data-sumi-footer=v3] .sumi-foot-tech a{color:var(--silver);text-decoration:underline;text-underline-offset:3px}
+/* technology figures on mobile, figure non-interactive, list indent */
+.tech-page ul{padding-left:20px}
+/* neutral frame + 3px left accent bar (same for light and dark; no title colour) */
+.tf-accent{border-color:var(--edge);box-shadow:inset 3px 0 0 var(--accent)}
+.tech-fig,.tech-fig *{pointer-events:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.tech-fig figcaption{pointer-events:auto;user-select:text;-webkit-user-select:text;-webkit-touch-callout:default}
+@media(max-width:639px){
+  .tf-flow{flex-direction:column;align-items:flex-start;gap:8px;flex-wrap:nowrap}
+  .tf-arrow{transform:rotate(90deg);margin:7px 0 7px 72px}
+  .tf-bar{flex-direction:column;flex-wrap:nowrap}
+  .tf-seg{width:100%;box-sizing:border-box}
+}
+/* from 768px the .senc bar stays on one row (no orphan last block); text inside a block may wrap */
+@media(min-width:768px){
+  .tf-bar{flex-wrap:nowrap}
+  .tf-seg{min-width:0;padding:10px 6px;overflow-wrap:anywhere}
+  .tf-gap{min-width:32px}
+}
+@media(min-width:768px) and (max-width:899px){
+  .tf-seg{font-size:13px;padding:10px 4px}
+  .tf-seg small{font-size:11px}
+}

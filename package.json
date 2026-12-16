@@ -1,0 +1,44 @@
+{
+  "name": "sumiseal",
+  "version": "1.0.0",
+  "description": "SumiSeal V1 — local post-quantum hybrid & Argon2id file sealing container (.senc)",
+  "type": "module",
+  "main": "core/index.js",
+  "bin": {
+    "sumiseal": "./cli/sumiseal-cli.mjs"
+  },
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "node --test tests/",
+    "build:decryptor": "node offline-decryptor/build.mjs",
+    "vectors:verify": "node cli/sumiseal-cli.mjs verify-vectors",
+    "build:app": "node app/build.mjs",
+    "build:preview": "node app/build.mjs --preview && node tools/sign_decryptor.mjs --preview",
+    "serve": "node app/serve.mjs",
+    "e2e": "node tests/e2e/e2e.mjs && node tests/e2e/hero_loop.mjs && node tests/e2e/copy_password.mjs && node tests/e2e/download_names.mjs && node tests/e2e/technology.mjs && node tests/e2e/u135c_accent.mjs && node tests/e2e/u135c_ja_opensub.mjs && node tests/e2e/u135d_figure.mjs",
+    "sign:decryptor": "node tools/sign_decryptor.mjs"
+  },
+  "keywords": [
+    "sumiseal",
+    "post-quantum",
+    "x-wing",
+    "hpke",
+    "argon2id",
+    "senc"
+  ],
+  "author": "Sumiapps",
+  "license": "AGPL-3.0-only",
+  "dependencies": {
+    "@noble/curves": "^2.5.0",
+    "@noble/hashes": "^2.5.0",
+    "@noble/post-quantum": "^0.8.0",
+    "hash-wasm": "^4.13.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "playwright": "^1.66.0",
+    "typescript": "^7.0.2"
+  }
+}

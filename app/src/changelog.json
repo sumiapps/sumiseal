@@ -1,0 +1,188 @@
+{
+  "_note": "Public changelog copy. Edit this file only to change changelog text. ja page labels reused from the family changelog pages.",
+  "zh_tw": {
+    "h1": "更新紀錄與未來規劃",
+    "lead": "SumiSeal 各版本的更新內容與後續規劃。",
+    "current": "目前版本",
+    "releases": [
+      {
+        "v": "v1.1.0",
+        "items": [
+          "單次處理容量改以所選內容的總大小計算：電腦每次最多 1 GB，手機每次最多 250 MB；超過上限時，會顯示實際大小與上限。",
+          "每次最多可選 10,000 個檔案；超過上限時，會顯示已選檔案數量與上限。",
+          "修正離線解密器的操作：更換檔案時會清空私鑰欄。私鑰欄與救援金鑰欄都有內容時，會依檔案接受的金鑰類型嘗試解密。",
+          "離線解密器改用 minisign 2.0 的 SLH-DSA 簽章（簽章檔 sumi-decryptor-v1.html.minisig2）。驗證需要 minisign 2.0 或更新版本；0.12 及更早的版本無法驗證。",
+          "密碼模式在「請先記下完整密碼，下一步需重新輸入確認。」提示旁新增「複製」按鈕，成功後會顯示「已複製」。旁邊也提醒：剪貼簿可能被其他應用程式讀取，或同步到其他裝置。",
+          "加密檔的下載檔名改為 sumisealed-年月日-時分秒.senc（本機時間，精確到秒），密碼模式與公鑰模式相同；私鑰、救援金鑰與公鑰檔也會加上相同的日期與時間。同一秒內重複下載時，會在副檔名前加上 -2、-3，副檔名維持不變。",
+          "新增技術說明頁，說明加密方式、.senc 檔案格式與已知限制；並修訂全站文案。"
+        ]
+      },
+      {
+        "v": "v1.0.0",
+        "items": [
+          "首個版本：在本機瀏覽器中加密與解密檔案，支援密碼模式與後量子公鑰模式，可將多個檔案或資料夾加密成 .senc。",
+          "提供離線解密器，斷網也能開啟。SumiSeal 處理過程不上傳檔案。",
+          "頁首與頁尾的設計調整為與其他 Sumi 服務一致，並新增本頁；點選頁尾的版本號，即可查看更新內容。",
+          "首頁的加密示範動畫會循環播放；若系統已設定減少動態效果，則會顯示靜態畫面。"
+        ]
+      }
+    ],
+    "upcomingTitle": "未來更新規劃",
+    "upcoming": [
+      "持續校對並調整各語言的文案。",
+      "依使用者回饋調整操作流程。"
+    ],
+    "note": "以上是目前的規劃方向，內容可能調整，尚未承諾上線時程。",
+    "versionTitle": "更新紀錄",
+    "t": "更新紀錄與未來規劃",
+    "d": "查看 SumiSeal 的版本更新紀錄與主要變更，以及目前的更新規劃。規劃內容可能調整，尚未承諾上線時程。"
+  },
+  "en": {
+    "h1": "Version history & upcoming plans",
+    "lead": "What changed in each SumiSeal version, and what is planned next.",
+    "current": "Current",
+    "releases": [
+      {
+        "v": "v1.1.0",
+        "items": [
+          "The per-run limit is now based on the total size of the selected content: up to 1 GB per run on a computer and up to 250 MB per run on a phone. When the limit is exceeded, the message shows the actual size and the limit.",
+          "Up to 10,000 files can be selected per run. When the limit is exceeded, the message shows the number of selected files and the limit.",
+          "Fixed offline decryptor behavior: the private key field is now cleared when you change files. When both the private key field and the recovery key field contain something, decryption is attempted according to the key types the file accepts.",
+          "The offline decryptor is now signed with SLH-DSA in minisign 2.0 (signature file sumi-decryptor-v1.html.minisig2). Verification requires minisign 2.0 or later; 0.12 and earlier versions cannot verify it.",
+          "Password mode now has a “Copy” button next to the “Write down the full password first. You’ll need to enter it again in the next step.” reminder, and it shows “Copied” after a successful copy. A note next to it warns that the clipboard may be read by other apps or synced to other devices.",
+          "Downloaded encrypted files are now named sumisealed-YYYYMMDD-HHMMSS.senc (local time, to the second) in both password mode and public-key mode. Private key, recovery key and public key files also get the same date and time. If you download more than once within the same second, -2, -3 is added before the extension, and the extension stays the same.",
+          "Added a Technology page explaining the encryption methods, the .senc file format and known limitations; site-wide copy was also revised."
+        ]
+      },
+      {
+        "v": "v1.0.0",
+        "items": [
+          "First release: encrypt and decrypt files in your browser on your device, with password mode and post-quantum public-key mode. Multiple files or folders can be encrypted into one .senc file.",
+          "Includes an offline decryptor that works without a network connection. SumiSeal does not upload files during processing.",
+          "The header and footer design now matches the other Sumi services, and this page was added. Click the version number in the footer to see what changed.",
+          "The encryption demo animation on the home page now loops. If your system is set to reduce motion, a still image is shown instead."
+        ]
+      }
+    ],
+    "upcomingTitle": "Upcoming",
+    "upcoming": [
+      "Continued proofreading and refinement of the copy in each language.",
+      "Adjustments to the workflow based on user feedback."
+    ],
+    "note": "These are our current plans and may change. No release dates are promised.",
+    "versionTitle": "Version history",
+    "t": "Version history & upcoming plans",
+    "d": "See the SumiSeal version history and main changes, plus current plans for updates. Plans may change, and no release dates are promised."
+  },
+  "ja": {
+    "h1": "更新履歴と今後の予定",
+    "lead": "SumiSeal のバージョン更新記録です。",
+    "current": "現在のバージョン",
+    "releases": [
+      {
+        "v": "v1.1.0",
+        "items": [
+          "1回あたりの処理容量を、選択した内容の総サイズで計算するよう変更しました。パソコンでは 1回あたりの上限が 1 GB、スマートフォンでは 250 MB です。上限を超える場合は、実際のサイズと 1回あたりの上限を表示します。",
+          "1回あたりの上限は 10,000 個のファイルです。上限を超える場合は、選択したファイル数と 1回あたりの上限を表示します。",
+          "オフライン復号ツールの動作を修正しました。ファイルを差し替えた際に秘密鍵欄を空にし、2つの鍵欄に内容がある場合は、そのファイルが受け付ける鍵の種類に応じて復号を試みます。",
+          "オフライン復号ツールの署名を minisign 2.0 の SLH-DSA に変更しました（署名ファイル：sumi-decryptor-v1.html.minisig2）。検証には minisign 2.0 以降が必要です。0.12 およびそれ以前のバージョンでは検証できません。",
+          "パスワードモードの「次の手順で再入力するため、パスワードを控えてください。」の横に「コピー」ボタンを追加しました。成功時に「コピーしました」と表示し、横に「クリップボードは他のアプリケーションから読み取られる可能性があり、他の端末に同期される場合があります」と表示するようにしました。",
+          "暗号化済みファイルのダウンロードファイル名を sumisealed-YYYYMMDD-HHMMSS.senc（端末の時刻、秒まで）に変更しました。パスワードモードと公開鍵モードのいずれでも同様です。秘密鍵ファイル、復旧鍵ファイル、公開鍵ファイルにも同じ日時が付与されます。同一秒以内に繰り返しダウンロードした場合は、拡張子の前に -2、-3 が追加され、拡張子はそのまま維持されます。",
+          "技術解説ページを追加しました。暗号化方式、.senc ファイル形式、および既知の制限について説明しています。また、サイト全体の文章を見直しました。"
+        ]
+      },
+      {
+        "v": "v1.0.0",
+        "items": [
+          "最初のバージョンです。端末上のブラウザーでファイルを暗号化・復号できるほか、パスワードとポスト量子の公開鍵に対応し、複数のファイルやフォルダーを .senc としてパッケージ化できます。",
+          "オフラインで開ける復号ツールを提供しました。SumiSeal の処理過程ではファイルをアップロードしません。",
+          "ヘッダーとフッターの体裁を他の Sumi サービスとそろえ、当ページを追加しました。さらに、フッターのバージョン番号を押すことで更新内容を確認できるようになりました。",
+          "トップページの暗号化デモアニメーションはループ再生されます。システム設定で動きを減らす指定がある場合は、アニメーションは静止したままです。"
+        ]
+      }
+    ],
+    "upcomingTitle": "今後の予定",
+    "upcoming": [
+      "各言語の文言を引き続き校正し、調整します。",
+      "ご意見をもとに、操作の流れを調整します。"
+    ],
+    "note": "以上は現時点の方針であり、内容は変更される場合があります。公開時期をお約束するものではありません。",
+    "versionTitle": "更新履歴",
+    "t": "更新履歴と今後の予定",
+    "d": "SumiSeal のバージョン更新記録と主要な変更点、および現在の更新予定です。予定の内容は変更される場合があります。公開時期をお約束するものではありません。"
+  },
+  "zh_cn": {
+    "h1": "更新记录与后续规划",
+    "lead": "SumiSeal 各版本的更新内容与后续规划。",
+    "current": "当前版本",
+    "releases": [
+      {
+        "v": "v1.1.0",
+        "items": [
+          "单次处理容量改为按所选内容的总大小计算：电脑每次最多 1 GB，手机每次最多 250 MB；超过上限时，会显示实际大小与上限。",
+          "每次最多可选 10,000 个文件；超过上限时，会显示已选文件数量与上限。",
+          "修复离线解密器的操作问题：更换文件时会清空私钥栏。私钥栏与恢复密钥栏都有内容时，会按文件接受的密钥类型尝试解密。",
+          "离线解密器改用 minisign 2.0 的 SLH-DSA 签名（签名文件 sumi-decryptor-v1.html.minisig2）。验证需要 minisign 2.0 或更新版本；0.12 及更早的版本无法验证。",
+          "密码模式在“请先记下完整密码，下一步需要重新输入确认。”提示旁新增“复制”按钮，复制成功后会显示“已复制”。旁边也会提醒：剪贴板可能被其他应用读取，或同步到其他设备。",
+          "加密文件的下载文件名改为 sumisealed-年月日-时分秒.senc（本地时间，精确到秒），密码模式与公钥模式相同；私钥、恢复密钥与公钥文件也会加上相同的日期与时间。同一秒内重复下载时，会在扩展名前加上 -2、-3，扩展名保持不变。",
+          "新增技术说明页，说明加密方式、.senc 文件格式与已知限制；并修订全站文案。"
+        ]
+      },
+      {
+        "v": "v1.0.0",
+        "items": [
+          "首个版本：在本地浏览器中加密与解密文件，支持密码模式与后量子公钥模式，可将多个文件或文件夹加密成 .senc。",
+          "提供离线解密器，断网也能打开。SumiSeal 处理过程中不上传文件。",
+          "页头与页脚的设计调整为与其他 Sumi 服务一致，并新增本页；点击页脚的版本号，即可查看更新内容。",
+          "首页的加密演示动画会循环播放；如果系统已设置减少动态效果，则显示静态画面。"
+        ]
+      }
+    ],
+    "upcomingTitle": "未来更新规划",
+    "upcoming": [
+      "持续校对并调整各语言的文案。",
+      "根据用户反馈调整操作流程。"
+    ],
+    "note": "以上为目前的规划方向，内容可能调整，尚未承诺上线时间。",
+    "versionTitle": "更新记录",
+    "t": "更新记录与后续规划",
+    "d": "查看 SumiSeal 的版本更新记录与主要变更，以及目前的更新规划。规划内容可能调整，尚未承诺上线时间。"
+  },
+  "ko": {
+    "h1": "업데이트 기록 및 향후 계획",
+    "lead": "SumiSeal의 버전별 업데이트 내용과 향후 계획입니다.",
+    "current": "현재 버전",
+    "releases": [
+      {
+        "v": "v1.1.0",
+        "items": [
+          "한 번에 처리할 수 있는 용량을 선택한 내용의 총 크기로 계산하도록 바꿨습니다. 컴퓨터는 한 번에 최대 1 GB, 휴대폰은 한 번에 최대 250 MB입니다. 상한을 초과하면 실제 크기와 상한을 표시합니다.",
+          "한 번에 최대 10,000개의 파일을 선택할 수 있습니다. 상한을 초과하면 선택한 파일 수와 상한을 표시합니다.",
+          "오프라인 복호화 도구의 동작을 수정했습니다. 파일을 바꾸면 개인 키 입력란이 비워집니다. 개인 키 입력란과 복구 키 입력란에 모두 내용이 있으면 파일이 받아들이는 키 종류에 따라 복호화를 시도합니다.",
+          "오프라인 복호화 도구의 서명을 minisign 2.0의 SLH-DSA 서명으로 바꿨습니다(서명 파일 sumi-decryptor-v1.html.minisig2). 검증하려면 minisign 2.0 이상이 필요하며, 0.12 이하 버전으로는 검증할 수 없습니다.",
+          "비밀번호 모드에서 \"다음 단계에서 다시 입력해 확인해야 하므로, 비밀번호 전체를 먼저 기록해 두세요.\" 안내 옆에 \"복사\" 버튼을 추가했으며, 복사에 성공하면 \"복사됨\"이 표시됩니다. 클립보드가 다른 앱에 읽히거나 다른 기기로 동기화될 수 있다는 안내도 함께 표시합니다.",
+          "암호화 파일의 다운로드 파일 이름을 sumisealed-연월일-시분초.senc(현지 시간, 초 단위)로 바꿨으며, 비밀번호 모드와 공개 키 모드 모두 같습니다. 개인 키, 복구 키, 공개 키 파일에도 같은 날짜와 시간이 붙습니다. 같은 초 안에 다시 다운로드하면 확장자 앞에 -2, -3이 붙고 확장자는 그대로 유지됩니다.",
+          "암호화 방식, .senc 파일 형식과 알려진 제한 사항을 설명하는 기술 안내 페이지를 추가했으며, 사이트 전체 문구도 수정했습니다."
+        ]
+      },
+      {
+        "v": "v1.0.0",
+        "items": [
+          "첫 버전: 내 기기의 브라우저에서 파일을 암호화하고 복호화합니다. 비밀번호 모드와 양자 내성 공개 키 모드를 지원하며, 여러 파일이나 폴더를 .senc로 암호화할 수 있습니다.",
+          "네트워크 연결 없이도 열 수 있는 오프라인 복호화 도구를 제공합니다. SumiSeal은 처리 과정에서 파일을 업로드하지 않습니다.",
+          "헤더와 푸터의 디자인을 다른 Sumi 서비스와 일관되게 맞추고 이 페이지를 추가했습니다. 푸터의 버전 번호를 누르면 업데이트 내용을 확인할 수 있습니다.",
+          "홈 화면의 암호화 데모 애니메이션이 반복 재생됩니다. 시스템에서 동작 줄이기를 설정한 경우에는 정지 화면이 표시됩니다."
+        ]
+      }
+    ],
+    "upcomingTitle": "앞으로의 계획",
+    "upcoming": [
+      "각 언어의 문구를 계속 교정하고 다듬습니다.",
+      "사용자 의견에 따라 작업 흐름을 조정합니다."
+    ],
+    "note": "위 내용은 현재의 계획 방향이며 바뀔 수 있습니다. 출시 일정은 아직 약속하지 않습니다.",
+    "versionTitle": "업데이트 기록",
+    "t": "업데이트 기록 및 향후 계획",
+    "d": "SumiSeal의 버전 업데이트 기록과 주요 변경 사항, 현재의 업데이트 계획을 확인하세요. 계획은 바뀔 수 있으며 출시 일정은 아직 약속하지 않습니다."
+  }
+}
